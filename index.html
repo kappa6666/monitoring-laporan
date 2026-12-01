@@ -3,348 +3,437 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard Monitoring Kelengkapan Data & EVC Anomaly</title>
-    <!-- Tailwind CSS CDN -->
+    <title>AMR & EVC Telemetry Anomaly Monitor — Jargas Surabaya</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
         body { font-family: 'Inter', sans-serif; }
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen pb-12">
-    <!-- Top Bar / Header -->
-    <header class="bg-slate-900 text-white shadow-lg sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 py-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+<body class="bg-slate-100 text-slate-800 min-h-screen pb-14">
+
+    <!-- Top Portal Header -->
+    <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-50 shadow-md">
+        <div class="max-w-[1440px] mx-auto px-4 py-3.5 sm:px-6 flex flex-col md:flex-row justify-between items-center gap-3">
             <div class="flex items-center space-x-3">
-                <div class="p-2 bg-indigo-600 rounded-lg">
-                    <i data-lucide="activity" class="w-6 h-6 text-white"></i>
+                <div class="p-2 bg-indigo-600 rounded-lg shadow-inner">
+                    <i data-lucide="radar" class="w-6 h-6 text-white"></i>
                 </div>
                 <div>
-                    <h1 class="text-xl font-bold tracking-tight">Monitoring Data Lokal</h1>
-                    <p class="text-xs text-slate-400">Pengolahan & Monitoring Otomatis PGNCOM</p>
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-lg font-bold tracking-tight">AMR & EVC Anomaly Diagnostic</h1>
+                        <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">SURABAYA</span>
+                    </div>
+                    <p class="text-xs text-slate-400" id="periodHeader">Periode: Memuat...</p>
                 </div>
             </div>
-            
-            <div class="flex items-center space-x-3 w-full sm:w-auto justify-end">
-                <button onclick="fetchAllData()" class="flex-1 sm:flex-initial inline-flex items-center justify-center px-4 py-2.5 bg-slate-800 hover:bg-slate-700 active:bg-slate-900 text-white text-sm font-semibold rounded-xl transition duration-150 shadow-sm gap-2 border border-slate-700">
-                    <i data-lucide="refresh-cw" class="w-4 h-4" id="refreshIcon"></i>
-                    <span>Muat Ulang Data</span>
+
+            <div class="flex flex-wrap items-center gap-2 w-full md:w-auto justify-end">
+                <span id="statusBadge" class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                    <span class="w-2 h-2 mr-1.5 bg-emerald-400 rounded-full animate-pulse"></span>
+                    <span id="lastUpdated">Memuat...</span>
+                </span>
+                <button onclick="fetchAllData()" class="inline-flex items-center px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold rounded-lg border border-slate-700 transition gap-1.5">
+                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5" id="refreshIcon"></i>
+                    <span>Refresh</span>
                 </button>
-                
-                <button onclick="copyActiveTabWA()" class="flex-1 sm:flex-initial inline-flex items-center justify-center px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white text-sm font-semibold rounded-xl transition duration-150 shadow-sm gap-2">
-                    <i data-lucide="copy" class="w-4 h-4"></i>
-                    <span id="copyBtnLabel">Copas Teks WA</span>
+                <button onclick="copyActiveTabWA()" class="inline-flex items-center px-3.5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold rounded-lg shadow-sm transition gap-1.5">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                    <span id="copyBtnLabel">Copas Laporan EVC</span>
                 </button>
             </div>
         </div>
     </header>
 
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
-        <!-- Status Indicator & Tab Switcher Bar -->
-        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex flex-col md:flex-row justify-between items-center gap-4">
-            <div class="flex flex-wrap items-center gap-3 text-xs sm:text-sm text-slate-600">
-                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800" id="statusBadge">
-                    <span class="w-2 h-2 mr-1.5 bg-emerald-500 rounded-full animate-pulse"></span>
-                    Dashboard Aktif
-                </span>
-                <span id="lastUpdated" class="text-slate-500">Terakhir Diperbarui: Memuat data...</span>
-            </div>
+    <main class="max-w-[1440px] mx-auto px-4 sm:px-6 pt-5 space-y-5">
 
-            <!-- Navigation Tabs -->
-            <div class="flex bg-slate-100 p-1 rounded-xl w-full md:w-auto">
-                <button id="tabBtnCompleteness" onclick="switchTab('completeness')" class="flex-1 md:flex-initial px-4 py-2 rounded-lg text-sm font-semibold bg-white text-slate-900 shadow-sm transition flex items-center justify-center gap-2">
+        <!-- Main Navigation Tabs -->
+        <div class="bg-white border border-slate-200 rounded-xl p-2 shadow-sm flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div class="flex bg-slate-100 p-1 rounded-lg w-full sm:w-auto">
+                <button id="tabBtnEvc" onclick="switchTab('evc')" class="flex-1 sm:flex-initial px-4 py-2 rounded-md text-xs font-bold bg-white text-slate-900 shadow-sm transition flex items-center justify-center gap-2">
+                    <i data-lucide="cpu" class="w-4 h-4 text-rose-600"></i>
+                    <span>EVC Anomaly & Diagnostik</span>
+                    <span id="badgeTabEvc" class="px-2 py-0.5 text-[11px] rounded-full bg-rose-100 text-rose-700">0</span>
+                </button>
+                <button id="tabBtnComp" onclick="switchTab('completeness')" class="flex-1 sm:flex-initial px-4 py-2 rounded-md text-xs font-bold text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-2">
                     <i data-lucide="clipboard-check" class="w-4 h-4 text-indigo-600"></i>
-                    <span>Kelengkapan Data</span>
-                    <span id="tabBadgeCompleteness" class="px-2 py-0.5 text-xs rounded-full bg-rose-100 text-rose-700">0</span>
+                    <span>Kelengkapan Data (data.txt)</span>
+                    <span id="badgeTabComp" class="px-2 py-0.5 text-[11px] rounded-full bg-amber-100 text-amber-800">0</span>
                 </button>
-                <button id="tabBtnEvc" onclick="switchTab('evc')" class="flex-1 md:flex-initial px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-2">
-                    <i data-lucide="cpu" class="w-4 h-4 text-amber-600"></i>
-                    <span>EVC Anomaly</span>
-                    <span id="tabBadgeEvc" class="px-2 py-0.5 text-xs rounded-full bg-amber-100 text-amber-800">0</span>
-                </button>
+            </div>
+            <div class="text-[11px] text-slate-500 px-2">
+                Sumber: <span class="font-mono font-semibold text-slate-700">evc_anomaly.json</span> & <span class="font-mono font-semibold text-slate-700">data.txt</span>
             </div>
         </div>
 
-        <!-- ==================== TAB 1: KELENGKAPAN DATA ==================== -->
-        <div id="sectionCompleteness" class="space-y-6">
-            <!-- Summary Cards Grid -->
+        <!-- ==================== TAB 1: EVC ANOMALY DIAGNOSTIC ==================== -->
+        <div id="sectionEvc" class="space-y-5">
+            <!-- 9 Category Filter Cards -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-9 gap-2">
+                <button onclick="setFilter('ANOMALY_ALL')" id="card-ANOMALY_ALL" class="filter-card text-left p-2.5 rounded-xl bg-slate-900 text-white border-2 border-slate-900 shadow-sm transition">
+                    <p class="text-[11px] font-medium text-slate-300">Semua Anomali</p>
+                    <p class="text-lg font-bold mt-0.5" id="cnt-ANOMALY_ALL">0</p>
+                </button>
+                <button onclick="setFilter('IMB')" id="card-IMB" class="filter-card text-left p-2.5 rounded-xl bg-white hover:bg-cyan-50/50 border border-slate-200 shadow-sm transition">
+                    <p class="text-[11px] font-semibold text-cyan-700">IMB (Meter)</p>
+                    <p class="text-lg font-bold text-slate-900 mt-0.5" id="cnt-IMB">0</p>
+                </button>
+                <button onclick="setFilter('DATA_LUBANG')" id="card-DATA_LUBANG" class="filter-card text-left p-2.5 rounded-xl bg-white hover:bg-amber-50/50 border border-slate-200 shadow-sm transition">
+                    <p class="text-[11px] font-semibold text-amber-700">Data Lubang</p>
+                    <p class="text-lg font-bold text-slate-900 mt-0.5" id="cnt-DATA_LUBANG">0</p>
+                </button>
+                <button onclick="setFilter('BELUM_LENGKAP')" id="card-BELUM_LENGKAP" class="filter-card text-left p-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 shadow-sm transition">
+                    <p class="text-[11px] font-semibold text-slate-600">Belum Lengkap</p>
+                    <p class="text-lg font-bold text-slate-900 mt-0.5" id="cnt-BELUM_LENGKAP">0</p>
+                </button>
+                <button onclick="setFilter('CF_NOL')" id="card-CF_NOL" class="filter-card text-left p-2.5 rounded-xl bg-white hover:bg-purple-50/50 border border-slate-200 shadow-sm transition">
+                    <p class="text-[11px] font-semibold text-purple-700">CF = 0 / Lubang</p>
+                    <p class="text-lg font-bold text-slate-900 mt-0.5" id="cnt-CF_NOL">0</p>
+                </button>
+                <button onclick="setFilter('RESET_EVC')" id="card-RESET_EVC" class="filter-card text-left p-2.5 rounded-xl bg-white hover:bg-rose-50/50 border border-slate-200 shadow-sm transition">
+                    <p class="text-[11px] font-semibold text-rose-700">Resetting EVC</p>
+                    <p class="text-lg font-bold text-slate-900 mt-0.5" id="cnt-RESET_EVC">0</p>
+                </button>
+                <button onclick="setFilter('GAS_PARAM')" id="card-GAS_PARAM" class="filter-card text-left p-2.5 rounded-xl bg-white hover:bg-blue-50/50 border border-slate-200 shadow-sm transition">
+                    <p class="text-[11px] font-semibold text-blue-700">Param Gas</p>
+                    <p class="text-lg font-bold text-slate-900 mt-0.5" id="cnt-GAS_PARAM">0</p>
+                </button>
+                <button onclick="setFilter('ALARM_EVC')" id="card-ALARM_EVC" class="filter-card text-left p-2.5 rounded-xl bg-white hover:bg-orange-50/50 border border-slate-200 shadow-sm transition">
+                    <p class="text-[11px] font-semibold text-orange-700">Alarm / Baterai</p>
+                    <p class="text-lg font-bold text-slate-900 mt-0.5" id="cnt-ALARM_EVC">0</p>
+                </button>
+                <button onclick="setFilter('ALL')" id="card-ALL" class="filter-card text-left p-2.5 rounded-xl bg-white hover:bg-emerald-50/50 border border-slate-200 shadow-sm transition">
+                    <p class="text-[11px] font-semibold text-emerald-700">Semua Pelanggan</p>
+                    <p class="text-lg font-bold text-slate-900 mt-0.5" id="cnt-ALL">0</p>
+                </button>
+            </div>
+
+            <!-- Search & Timeline Legend -->
+            <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm flex flex-col lg:flex-row justify-between items-center gap-3">
+                <div class="relative w-full lg:w-96">
+                    <i data-lucide="search" class="w-4 h-4 absolute left-3 top-3 text-slate-400"></i>
+                    <input type="text" id="evcSearchInput" onkeyup="renderEvcTable()" placeholder="Cari pelanggan, kode EIC, tipe EVC, atau keterangan..." class="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+                <div class="flex flex-wrap items-center gap-3 text-[11px] text-slate-600">
+                    <span class="font-semibold text-slate-500">Legenda Timeline:</span>
+                    <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500"></span>Normal</span>
+                    <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-cyan-500"></span>IMB</span>
+                    <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-400"></span>Data Lubang</span>
+                    <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-300"></span>Belum Masuk</span>
+                    <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-purple-600"></span>CF = 0</span>
+                    <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-600"></span>Reset EVC</span>
+                </div>
+            </div>
+
+            <!-- Main AMR Diagnostic Table -->
+            <div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs text-slate-700">
+                        <thead class="bg-slate-800 text-slate-200 uppercase tracking-wider text-[11px]">
+                            <tr>
+                                <th class="px-3.5 py-3 w-16 text-center">Status</th>
+                                <th class="px-3.5 py-3">Pelanggan & Tipe EVC</th>
+                                <th class="px-3.5 py-3">Timeline Hari Berjalan</th>
+                                <th class="px-3.5 py-3">Tekanan & Status IMB</th>
+                                <th class="px-3.5 py-3">Validasi Gas & Baterai</th>
+                                <th class="px-3.5 py-3">Diagnosis Anomali</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200" id="diagnosticTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== TAB 2: KELENGKAPAN DATA (data.txt) ==================== -->
+        <div id="sectionCompleteness" class="hidden space-y-5">
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
                     <div>
                         <p class="text-xs font-medium text-slate-500">Total Tidak Lengkap</p>
                         <p class="text-2xl font-bold text-slate-900 mt-1" id="totalCount">0</p>
                     </div>
-                    <div class="p-3 bg-rose-50 rounded-xl text-rose-600">
-                        <i data-lucide="alert-triangle" class="w-6 h-6"></i>
-                    </div>
+                    <div class="p-3 bg-rose-50 rounded-xl text-rose-600"><i data-lucide="alert-triangle" class="w-5 h-5"></i></div>
                 </div>
-                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
                     <div>
                         <p class="text-xs font-medium text-slate-500">Hourly Belum Complete</p>
                         <p class="text-2xl font-bold text-amber-600 mt-1" id="hourlyCount">0</p>
                     </div>
-                    <div class="p-3 bg-amber-50 rounded-xl text-amber-600">
-                        <i data-lucide="clock" class="w-6 h-6"></i>
-                    </div>
+                    <div class="p-3 bg-amber-50 rounded-xl text-amber-600"><i data-lucide="clock" class="w-5 h-5"></i></div>
                 </div>
-                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
                     <div>
                         <p class="text-xs font-medium text-slate-500">Daily Belum Complete</p>
                         <p class="text-2xl font-bold text-indigo-600 mt-1" id="dailyCount">0</p>
                     </div>
-                    <div class="p-3 bg-indigo-50 rounded-xl text-indigo-600">
-                        <i data-lucide="calendar" class="w-6 h-6"></i>
-                    </div>
+                    <div class="p-3 bg-indigo-50 rounded-xl text-indigo-600"><i data-lucide="calendar" class="w-5 h-5"></i></div>
                 </div>
             </div>
 
-            <!-- Search Bar Filter -->
             <div class="relative">
-                <i data-lucide="search" class="w-5 h-5 absolute left-3.5 top-3.5 text-slate-400"></i>
-                <input type="text" id="searchInput" onkeyup="filterData()" placeholder="Cari nama pelanggan, tanggal, atau jam..." class="w-full pl-11 pr-4 py-3 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 shadow-sm">
+                <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-3.5 text-slate-400"></i>
+                <input type="text" id="compSearchInput" onkeyup="filterCompData()" placeholder="Cari nama pelanggan, tanggal, atau jam..." class="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-sm">
             </div>
 
-            <!-- Data Display Grid -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <!-- Hourly Section Card -->
-                <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden flex flex-col justify-between">
-                    <div>
-                        <div class="p-5 border-b border-slate-100 bg-slate-50/50 flex justify-between items-center">
-                            <div class="flex items-center space-x-2">
-                                <i data-lucide="clock" class="w-5 h-5 text-amber-500"></i>
-                                <h2 class="font-bold text-slate-800">Kelengkapan Data Hourly</h2>
-                            </div>
-                            <span class="text-xs font-semibold px-2.5 py-1 bg-amber-100 text-amber-800 rounded-full" id="hourlyBadge">0 Items</span>
-                        </div>
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-left text-sm text-slate-600">
-                                <thead class="bg-slate-50 text-xs font-semibold text-slate-500 uppercase tracking-wider border-b border-slate-100">
-                                    <tr>
-                                        <th class="px-4 py-3 w-20">Jam</th>
-                                        <th class="px-4 py-3 w-28">Tanggal</th>
-                                        <th class="px-4 py-3">Nama Perusahaan</th>
-                                    </tr>
-                                </thead>
-                                <tbody class="divide-y divide-slate-100" id="hourlyTable"></tbody>
-                            </table>
-                        </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                <div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+                    <div class="p-4 border-b border-slate-100 bg-slate-50 flex justify-between items-center">
+                        <h2 class="font-bold text-sm text-slate-800">Kelengkapan Data Hourly</h2>
+                        <span class="text-xs font-semibold px-2.5 py-0.5 bg-amber-100 text-amber-800 rounded-full" id="hourlyBadge">0 Items</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs text-slate-600">
+                            <thead class="bg-slate-50 text-[11px] font-semibold text-slate-500 uppercase border-b border-slate-100">
+                                <tr>
+                                    <th class="px-4 py-2.5 w-20">Jam</th>
+                                    <th class="px-4 py-2.5 w-28">Tanggal</th>
+                                    <th class="px-4 py-2.5">Nama Perusahaan</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100" id="hourlyTable"></tbody>
+                        </table>
                     </div>
                 </div>
 
-                <!-- Daily Section Card -->
-                <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden flex flex-col justify-between">
-                    <div>
-                        <div class="p-5 border-b border-slate-100 bg-slate-50/50 flex justify-between items-center">
-                            <div class="flex items-center space-x-2">
-                                <i data-lucide="calendar" class="w-5 h-5 text-indigo-500"></i>
-                                <h2 class="font-bold text-slate-800">Kelengkapan Data Daily</h2>
-                            </div>
-                            <span class="text-xs font-semibold px-2.5 py-1 bg-indigo-100 text-indigo-800 rounded-full" id="dailyBadge">0 Items</span>
-                        </div>
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-left text-sm text-slate-600">
-                                <thead class="bg-slate-50 text-xs font-semibold text-slate-500 uppercase tracking-wider border-b border-slate-100">
-                                    <tr>
-                                        <th class="px-4 py-3">Nama Perusahaan</th>
-                                        <th class="px-4 py-3 w-24 text-center">Tipe</th>
-                                        <th class="px-4 py-3 w-28 text-right">Tanggal</th>
-                                    </tr>
-                                </thead>
-                                <tbody class="divide-y divide-slate-100" id="dailyTable"></tbody>
-                            </table>
-                        </div>
+                <div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+                    <div class="p-4 border-b border-slate-100 bg-slate-50 flex justify-between items-center">
+                        <h2 class="font-bold text-sm text-slate-800">Kelengkapan Data Daily</h2>
+                        <span class="text-xs font-semibold px-2.5 py-0.5 bg-indigo-100 text-indigo-800 rounded-full" id="dailyBadge">0 Items</span>
                     </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- ==================== TAB 2: EVC ANOMALY ==================== -->
-        <div id="sectionEvc" class="hidden space-y-6">
-            <!-- EVC Summary Cards -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
-                    <div>
-                        <p class="text-xs font-medium text-slate-500">Total Pelanggan Terpantau</p>
-                        <p class="text-2xl font-bold text-slate-900 mt-1" id="evcTotalCustomers">0</p>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs text-slate-600">
+                            <thead class="bg-slate-50 text-[11px] font-semibold text-slate-500 uppercase border-b border-slate-100">
+                                <tr>
+                                    <th class="px-4 py-2.5">Nama Perusahaan</th>
+                                    <th class="px-4 py-2.5 w-24 text-center">Tipe</th>
+                                    <th class="px-4 py-2.5 w-28 text-right">Tanggal</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100" id="dailyTable"></tbody>
+                        </table>
                     </div>
-                    <div class="p-3 bg-indigo-50 rounded-xl text-indigo-600">
-                        <i data-lucide="users" class="w-6 h-6"></i>
-                    </div>
-                </div>
-                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
-                    <div>
-                        <p class="text-xs font-medium text-slate-500">Terdeteksi Anomali EVC</p>
-                        <p class="text-2xl font-bold text-rose-600 mt-1" id="evcTotalAnomaly">0</p>
-                    </div>
-                    <div class="p-3 bg-rose-50 rounded-xl text-rose-600">
-                        <i data-lucide="alert-octagon" class="w-6 h-6"></i>
-                    </div>
-                </div>
-                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
-                    <div>
-                        <p class="text-xs font-medium text-slate-500">Periode & Update EVC</p>
-                        <p class="text-sm font-bold text-slate-800 mt-1" id="evcPeriodText">-</p>
-                        <p class="text-xs text-slate-400 mt-0.5" id="evcUpdatedText">-</p>
-                    </div>
-                    <div class="p-3 bg-emerald-50 rounded-xl text-emerald-600">
-                        <i data-lucide="calendar-range" class="w-6 h-6"></i>
-                    </div>
-                </div>
-            </div>
-
-            <!-- EVC Filter & Search Controls -->
-            <div class="flex flex-col sm:flex-row gap-3">
-                <div class="relative flex-1">
-                    <i data-lucide="search" class="w-5 h-5 absolute left-3.5 top-3.5 text-slate-400"></i>
-                    <input type="text" id="evcSearchInput" onkeyup="renderEvcTable()" placeholder="Cari nama pelanggan, kode pelanggan, tipe EVC, atau ringkasan anomali..." class="w-full pl-11 pr-4 py-3 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 shadow-sm">
-                </div>
-                <div class="flex bg-white border border-slate-200 p-1 rounded-xl shadow-sm">
-                    <button id="evcFilterAnomalyBtn" onclick="setEvcViewMode('anomaly')" class="px-4 py-2 rounded-lg text-xs font-semibold bg-rose-600 text-white transition">
-                        Hanya Anomali
-                    </button>
-                    <button id="evcFilterAllBtn" onclick="setEvcViewMode('all')" class="px-4 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
-                        Semua Pelanggan
-                    </button>
-                </div>
-            </div>
-
-            <!-- EVC Table Card -->
-            <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
-                <div class="p-5 border-b border-slate-100 bg-slate-50/50 flex justify-between items-center">
-                    <div class="flex items-center space-x-2">
-                        <i data-lucide="cpu" class="w-5 h-5 text-rose-500"></i>
-                        <h2 class="font-bold text-slate-800">Hasil Analisis EVC & Tekanan</h2>
-                    </div>
-                    <span class="text-xs font-semibold px-2.5 py-1 bg-rose-100 text-rose-800 rounded-full" id="evcShowingBadge">0 Pelanggan</span>
-                </div>
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left text-sm text-slate-600">
-                        <thead class="bg-slate-50 text-xs font-semibold text-slate-500 uppercase tracking-wider border-b border-slate-100">
-                            <tr>
-                                <th class="px-4 py-3">Pelanggan</th>
-                                <th class="px-4 py-3">Tipe EVC</th>
-                                <th class="px-4 py-3">Tekanan & IMB</th>
-                                <th class="px-4 py-3">Parameter Gas</th>
-                                <th class="px-4 py-3">Ringkasan Anomali / Status</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-slate-100" id="evcTableBody"></tbody>
-                    </table>
                 </div>
             </div>
         </div>
     </main>
 
-    <!-- Toast Notification Copy -->
-    <div id="copyToast" class="fixed bottom-5 right-5 hidden bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl flex items-center space-x-2 z-50 text-sm transition-all duration-200">
-        <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400"></i>
-        <span id="copyToastText">Teks Format WA Berhasil Disalin!</span>
+    <!-- Toast -->
+    <div id="copyToast" class="fixed bottom-5 right-5 hidden bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl flex items-center space-x-2 z-50 text-xs">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+        <span id="copyToastText">Laporan Berhasil Disalin!</span>
     </div>
 
     <script>
+        let activeTab = 'evc';
+        let rawPayload = { semua_pelanggan: [], summary_counts: {} };
+        let activeFilter = 'ANOMALY_ALL';
+        let currentFilteredEvc = [];
         let globalHourly = [];
         let globalDaily = [];
-        let evcData = {
-            updated_at: '-',
-            periode_from: '-',
-            periode_to: '-',
-            total_pelanggan: 0,
-            total_anomali: 0,
-            anomali: [],
-            semua_pelanggan: []
+
+        const TAG_STYLES = {
+            IMB:           { label: 'IMB (Meter)',   cls: 'bg-cyan-100 text-cyan-800 border-cyan-300' },
+            DATA_LUBANG:   { label: 'Data Lubang',   cls: 'bg-amber-100 text-amber-800 border-amber-300' },
+            BELUM_LENGKAP: { label: 'Belum Lengkap', cls: 'bg-slate-200 text-slate-700 border-slate-300' },
+            CF_NOL:        { label: 'CF = 0/Lubang', cls: 'bg-purple-100 text-purple-800 border-purple-300' },
+            RESET_EVC:     { label: 'Resetting EVC', cls: 'bg-rose-100 text-rose-800 border-rose-300' },
+            CROSS_EVC:     { label: 'Cross SN EVC',  cls: 'bg-pink-100 text-pink-800 border-pink-300' },
+            GAS_PARAM:     { label: 'Param Gas',     cls: 'bg-blue-100 text-blue-800 border-blue-300' },
+            ALARM_EVC:     { label: 'Alarm/Baterai', cls: 'bg-orange-100 text-orange-800 border-orange-300' }
         };
-        let activeTab = 'completeness';
-        let evcViewMode = 'anomaly'; // 'anomaly' | 'all'
+
+        const TIMELINE_COLORS = {
+            OK:            'bg-emerald-500',
+            IMB:           'bg-cyan-500',
+            LUBANG:        'bg-amber-400',
+            BELUM_LENGKAP: 'bg-slate-300',
+            CF_NOL:        'bg-purple-600',
+            RESET_EVC:     'bg-rose-600'
+        };
 
         function switchTab(tab) {
             activeTab = tab;
-            const secComp = document.getElementById('sectionCompleteness');
             const secEvc = document.getElementById('sectionEvc');
-            const btnComp = document.getElementById('tabBtnCompleteness');
+            const secComp = document.getElementById('sectionCompleteness');
             const btnEvc = document.getElementById('tabBtnEvc');
-            const copyLabel = document.getElementById('copyBtnLabel');
+            const btnComp = document.getElementById('tabBtnComp');
+            const copyLbl = document.getElementById('copyBtnLabel');
 
-            if (tab === 'completeness') {
-                secComp.classList.remove('hidden');
-                secEvc.classList.add('hidden');
-                btnComp.className = "flex-1 md:flex-initial px-4 py-2 rounded-lg text-sm font-semibold bg-white text-slate-900 shadow-sm transition flex items-center justify-center gap-2";
-                btnEvc.className = "flex-1 md:flex-initial px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-2";
-                if (copyLabel) copyLabel.textContent = "Copas Teks WA";
-            } else {
-                secComp.classList.add('hidden');
+            if (tab === 'evc') {
                 secEvc.classList.remove('hidden');
-                btnEvc.className = "flex-1 md:flex-initial px-4 py-2 rounded-lg text-sm font-semibold bg-white text-slate-900 shadow-sm transition flex items-center justify-center gap-2";
-                btnComp.className = "flex-1 md:flex-initial px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-2";
-                if (copyLabel) copyLabel.textContent = "Copas Laporan EVC";
-            }
-        }
-
-        function setEvcViewMode(mode) {
-            evcViewMode = mode;
-            const btnAnom = document.getElementById('evcFilterAnomalyBtn');
-            const btnAll = document.getElementById('evcFilterAllBtn');
-            if (mode === 'anomaly') {
-                btnAnom.className = "px-4 py-2 rounded-lg text-xs font-semibold bg-rose-600 text-white transition";
-                btnAll.className = "px-4 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition";
+                secComp.classList.add('hidden');
+                btnEvc.className = "flex-1 sm:flex-initial px-4 py-2 rounded-md text-xs font-bold bg-white text-slate-900 shadow-sm transition flex items-center justify-center gap-2";
+                btnComp.className = "flex-1 sm:flex-initial px-4 py-2 rounded-md text-xs font-bold text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-2";
+                copyLbl.textContent = "Copas Laporan EVC";
             } else {
-                btnAll.className = "px-4 py-2 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition";
-                btnAnom.className = "px-4 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition";
+                secEvc.classList.add('hidden');
+                secComp.classList.remove('hidden');
+                btnComp.className = "flex-1 sm:flex-initial px-4 py-2 rounded-md text-xs font-bold bg-white text-slate-900 shadow-sm transition flex items-center justify-center gap-2";
+                btnEvc.className = "flex-1 sm:flex-initial px-4 py-2 rounded-md text-xs font-bold text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-2";
+                copyLbl.textContent = "Copas Teks WA";
             }
-            renderEvcTable();
         }
 
         async function fetchAllData() {
             const icon = document.getElementById('refreshIcon');
-            const badge = document.getElementById('statusBadge');
             if (icon) icon.classList.add('animate-spin');
+            const cb = '?t=' + Date.now();
 
-            const cacheBuster = '?t=' + new Date().getTime();
-            let txtSuccess = false;
-            let evcSuccess = false;
-
-            // 1. Fetch data.txt
+            // 1. Fetch evc_anomaly.json
             try {
-                const resTxt = await fetch('data.txt' + cacheBuster);
-                if (resTxt.ok) {
-                    const text = await resTxt.text();
-                    parseDataText(text);
-                    txtSuccess = true;
-                }
-            } catch (err) {
-                console.error("Gagal memuat data.txt:", err);
-            }
-
-            // 2. Fetch evc_anomaly.json
-            try {
-                const resEvc = await fetch('evc_anomaly.json' + cacheBuster);
+                const resEvc = await fetch('evc_anomaly.json' + cb);
                 if (resEvc.ok) {
-                    const json = await resEvc.json();
-                    parseEvcJson(json);
-                    evcSuccess = true;
+                    rawPayload = await resEvc.json();
+                    document.getElementById('periodHeader').textContent = `Periode: ${rawPayload.periode_from || '-'} s/d ${rawPayload.periode_to || '-'}`;
+                    document.getElementById('lastUpdated').textContent = `Update: ${rawPayload.updated_at || '-'}`;
+
+                    const sc = rawPayload.summary_counts || {};
+                    const anomaliCount = rawPayload.total_anomali ?? (rawPayload.anomali ? rawPayload.anomali.length : 0);
+                    const totalCust = rawPayload.total_pelanggan ?? (rawPayload.semua_pelanggan ? rawPayload.semua_pelanggan.length : 0);
+
+                    document.getElementById('badgeTabEvc').textContent = anomaliCount;
+                    document.getElementById('cnt-ANOMALY_ALL').textContent = anomaliCount;
+                    document.getElementById('cnt-ALL').textContent = totalCust;
+                    document.getElementById('cnt-IMB').textContent = sc.IMB ?? 0;
+                    document.getElementById('cnt-DATA_LUBANG').textContent = sc.DATA_LUBANG ?? 0;
+                    document.getElementById('cnt-BELUM_LENGKAP').textContent = sc.BELUM_LENGKAP ?? 0;
+                    document.getElementById('cnt-CF_NOL').textContent = sc.CF_NOL ?? 0;
+                    document.getElementById('cnt-RESET_EVC').textContent = sc.RESET_EVC ?? 0;
+                    document.getElementById('cnt-GAS_PARAM').textContent = sc.GAS_PARAM ?? 0;
+                    document.getElementById('cnt-ALARM_EVC').textContent = sc.ALARM_EVC ?? 0;
+
+                    renderEvcTable();
                 }
             } catch (err) {
                 console.error("Gagal memuat evc_anomaly.json:", err);
             }
 
-            const now = new Date();
-            if (txtSuccess || evcSuccess) {
-                document.getElementById('lastUpdated').textContent = `Terakhir Diperbarui: ${now.toLocaleTimeString('id-ID')}`;
-                if (badge) {
-                    badge.className = "inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800";
-                    badge.innerHTML = `<span class="w-2 h-2 mr-1.5 bg-emerald-500 rounded-full animate-pulse"></span>Dashboard Aktif`;
+            // 2. Fetch data.txt
+            try {
+                const resTxt = await fetch('data.txt' + cb);
+                if (resTxt.ok) {
+                    const txt = await resTxt.text();
+                    parseDataText(txt);
                 }
-            } else {
-                document.getElementById('lastUpdated').textContent = "Gagal memuat data.txt & evc_anomaly.json";
-                if (badge) {
-                    badge.className = "inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-100 text-rose-800";
-                    badge.innerHTML = `<span class="w-2 h-2 mr-1.5 bg-rose-500 rounded-full"></span>Gagal Memuat Data`;
-                }
+            } catch (err) {
+                console.error("Gagal memuat data.txt:", err);
             }
 
-            const currentIcon = document.getElementById('refreshIcon');
-            if (currentIcon) currentIcon.classList.remove('animate-spin');
+            if (icon) icon.classList.remove('animate-spin');
+        }
+
+        function setFilter(filterKey) {
+            activeFilter = filterKey;
+            document.querySelectorAll('.filter-card').forEach(btn => {
+                btn.classList.remove('bg-slate-900', 'text-white', 'border-2', 'border-slate-900');
+                btn.classList.add('bg-white', 'border', 'border-slate-200');
+                const title = btn.querySelector('p:first-child');
+                const val = btn.querySelector('p:last-child');
+                if (title) title.classList.remove('text-slate-300');
+                if (val) val.classList.remove('text-white');
+            });
+
+            const activeBtn = document.getElementById('card-' + filterKey);
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-white', 'border', 'border-slate-200');
+                activeBtn.classList.add('bg-slate-900', 'text-white', 'border-2', 'border-slate-900');
+                const title = activeBtn.querySelector('p:first-child');
+                const val = activeBtn.querySelector('p:last-child');
+                if (title) title.classList.add('text-slate-300');
+                if (val) val.classList.add('text-white');
+            }
+            renderEvcTable();
+        }
+
+        function renderTimeline(timeline) {
+            if (!Array.isArray(timeline) || timeline.length === 0) return '<span class="text-slate-400">-</span>';
+            const bars = timeline.map(slot => {
+                const color = TIMELINE_COLORS[slot.state] || 'bg-slate-300';
+                const tooltip = `${slot.ts} | ${slot.state} | PrimVol: ${slot.prim_vol ?? '-'} | Diff: ${slot.vol_diff ?? '-'} | CF: ${slot.cf ?? '-'} | P: ${slot.p ?? '-'}`;
+                return `<div title="${tooltip}" class="h-5 flex-1 min-w-[7px] rounded-[2px] ${color} hover:opacity-75 cursor-pointer transition"></div>`;
+            }).join('');
+
+            return `
+                <div class="w-44 sm:w-52">
+                    <div class="flex gap-[2px] items-center bg-slate-100 p-1 rounded border border-slate-200">${bars}</div>
+                    <div class="flex justify-between text-[10px] font-mono text-slate-400 mt-0.5">
+                        <span>${(timeline[0].ts || '').split(' ').pop()}</span>
+                        <span>${(timeline[timeline.length - 1].ts || '').split(' ').pop()}</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderEvcTable() {
+            const tbody = document.getElementById('diagnosticTableBody');
+            const q = (document.getElementById('evcSearchInput').value || '').toLowerCase().trim();
+            const list = rawPayload.semua_pelanggan || rawPayload.anomali || [];
+
+            currentFilteredEvc = list.filter(c => {
+                const isAnom = c.status_keseluruhan === 'ANOMALI';
+                if (activeFilter === 'ANOMALY_ALL' && !isAnom) return false;
+                if (activeFilter !== 'ALL' && activeFilter !== 'ANOMALY_ALL') {
+                    if (!Array.isArray(c.tags) || !c.tags.includes(activeFilter)) return false;
+                }
+                if (q) {
+                    return JSON.stringify(c).toLowerCase().includes(q);
+                }
+                return true;
+            });
+
+            if (currentFilteredEvc.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="px-4 py-10 text-center text-slate-400 font-medium">Tidak ada data pelanggan untuk filter ini</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = currentFilteredEvc.map(c => {
+                const isAnom = c.status_keseluruhan === 'ANOMALI';
+                const statusBadge = isAnom
+                    ? `<span class="inline-block px-2 py-0.5 rounded font-mono font-bold text-[11px] bg-rose-100 text-rose-700 border border-rose-300">DB</span>`
+                    : `<span class="inline-block px-2 py-0.5 rounded font-mono font-bold text-[11px] bg-emerald-100 text-emerald-700 border border-emerald-300">DG</span>`;
+
+                const imbReal = Number(c.imb_real || 0);
+                const imbBadge = imbReal > 0
+                    ? `<span class="inline-block mt-1 px-2 py-0.5 rounded font-semibold text-[10px] bg-cyan-100 text-cyan-800 border border-cyan-300">IMB (${imbReal}x)</span>`
+                    : `<span class="inline-block mt-1 px-2 py-0.5 rounded font-medium text-[10px] bg-emerald-50 text-emerald-700 border border-emerald-200">IMB Normal</span>`;
+
+                const tagPills = (c.tags || []).map(t => {
+                    const st = TAG_STYLES[t] || { label: t, cls: 'bg-slate-100 text-slate-700 border-slate-300' };
+                    return `<span class="inline-block px-1.5 py-0.5 rounded text-[10px] font-semibold border ${st.cls} mr-1 mb-1">${st.label}</span>`;
+                }).join('');
+
+                const batText = (c.baterai_pct !== null && c.baterai_pct !== undefined)
+                    ? `${c.baterai_pct}% (${c.baterai_volt ?? '-'}V)`
+                    : (c.baterai_volt ? `${c.baterai_volt}V` : '-');
+
+                return `
+                    <tr class="hover:bg-slate-50 transition align-top">
+                        <td class="px-3.5 py-3 text-center">${statusBadge}</td>
+                        <td class="px-3.5 py-3">
+                            <div class="font-bold text-slate-900">${c.nama_pelanggan}</div>
+                            <div class="text-[11px] font-mono text-slate-500 mt-0.5">${c.kode_pelanggan || '-'} • <span class="text-indigo-600 font-semibold">${c.tipe_evc}</span></div>
+                            <div class="text-[10px] text-slate-400 mt-0.5">Mode: ${c.mode_deteksi_p || '-'}</div>
+                        </td>
+                        <td class="px-3.5 py-3">${renderTimeline(c.timeline)}</td>
+                        <td class="px-3.5 py-3 font-mono text-[11px] space-y-0.5">
+                            <div>P Use : <span class="font-semibold text-slate-800">${c.p_in_use}</span></div>
+                            <div>Min P : <span class="font-semibold text-slate-700">${c.min_p_biasa}</span> / <span class="text-slate-500">${c.min_p_min}</span></div>
+                            <div>${imbBadge}</div>
+                        </td>
+                        <td class="px-3.5 py-3 text-[11px] space-y-1">
+                            <div><span class="text-slate-400">Gas:</span> <span class="font-medium text-slate-700">${c.gas_config_status || 'OK'}</span></div>
+                            <div><span class="text-slate-400">Baterai:</span> <span class="font-mono text-slate-700">${batText}</span></div>
+                        </td>
+                        <td class="px-3.5 py-3 max-w-xs">
+                            <div>${tagPills}</div>
+                            <div class="text-[11px] text-slate-600 mt-0.5">${c.ringkasan_anomali || 'Normal'}</div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
         }
 
         function parseDateTime(dateStr, timeStr = '00:00') {
@@ -366,119 +455,58 @@
             lines.forEach(line => {
                 let trimmed = line.trim();
                 if (!trimmed) return;
-
-                if (trimmed.includes('=== HOURLY ===')) {
-                    currentSection = 'HOURLY';
-                    return;
-                }
-                if (trimmed.includes('=== DAILY ===')) {
-                    currentSection = 'DAILY';
-                    return;
-                }
+                if (trimmed.includes('=== HOURLY ===')) { currentSection = 'HOURLY'; return; }
+                if (trimmed.includes('=== DAILY ===')) { currentSection = 'DAILY'; return; }
 
                 if (currentSection === 'HOURLY') {
                     let parts = trimmed.split(/\t+|\s{2,}/);
-                    let time = '--:--';
-                    let date = '-';
-                    let name = trimmed;
-
+                    let time = '--:--', date = '-', name = trimmed;
                     if (parts.length >= 2) {
                         let dt = parts[0].trim().split(/\s+/);
                         time = dt[0] || '--:--';
                         date = dt[1] || '-';
                         name = parts.slice(1).join(' ').trim();
-                    } else {
-                        let tokens = trimmed.split(/\s+/);
-                        if (tokens.length >= 3 && tokens[0].includes(':')) {
-                            time = tokens[0];
-                            date = tokens[1];
-                            name = tokens.slice(2).join(' ');
-                        } else if (tokens.length >= 2 && tokens[0].includes(':')) {
-                            time = tokens[0];
-                            date = '-';
-                            name = tokens.slice(1).join(' ');
-                        }
                     }
-
-                    hourly.push({
-                        time: time,
-                        date: date,
-                        name: name,
-                        rawLine: trimmed,
-                        timestamp: parseDateTime(date, time)
-                    });
-
+                    hourly.push({ time, date, name, rawLine: trimmed, timestamp: parseDateTime(date, time) });
                 } else if (currentSection === 'DAILY') {
                     let tokens = trimmed.split(/\s+/);
-                    let name = trimmed;
-                    let type = 'Daily';
-                    let date = '-';
-
-                    if (tokens.length >= 3) {
-                        let lastToken = tokens[tokens.length - 1];
-                        let secondLastToken = tokens[tokens.length - 2];
-
-                        if (/[\d\/\-]/.test(lastToken)) {
-                            date = lastToken;
-                            if (['daily', 'd'].includes(secondLastToken.toLowerCase())) {
-                                type = secondLastToken.toUpperCase() === 'D' ? 'Daily' : secondLastToken;
-                                name = tokens.slice(0, tokens.length - 2).join(' ');
-                            } else {
-                                name = tokens.slice(0, tokens.length - 1).join(' ');
-                            }
-                        }
+                    let name = trimmed, type = 'Daily', date = '-';
+                    if (tokens.length >= 2 && /[\d\/\-]/.test(tokens[tokens.length - 1])) {
+                        date = tokens[tokens.length - 1];
+                        name = tokens.slice(0, tokens.length - 1).join(' ');
                     }
-
-                    daily.push({
-                        name: name,
-                        type: type,
-                        date: date,
-                        rawLine: trimmed,
-                        timestamp: parseDateTime(date)
-                    });
+                    daily.push({ name, type, date, rawLine: trimmed, timestamp: parseDateTime(date) });
                 }
             });
 
             hourly.sort((a, b) => a.timestamp - b.timestamp);
             daily.sort((a, b) => a.timestamp - b.timestamp);
-
             globalHourly = hourly;
             globalDaily = daily;
-            renderTables(globalHourly, globalDaily);
+            renderCompTables(globalHourly, globalDaily);
         }
 
-        function renderTables(hourlyData, dailyData) {
+        function renderCompTables(hourlyData, dailyData) {
             const hourlyTbody = document.getElementById('hourlyTable');
             const dailyTbody = document.getElementById('dailyTable');
-            if (!hourlyTbody || !dailyTbody) return;
 
-            if (!hourlyData || hourlyData.length === 0) {
-                hourlyTbody.innerHTML = `<tr><td colspan="3" class="px-4 py-8 text-center text-slate-400"><p class="text-sm font-medium">Tidak ada data Hourly yang belum lengkap</p></td></tr>`;
-            } else {
-                hourlyTbody.innerHTML = hourlyData.map(item => `
-                    <tr class="hover:bg-slate-50/80 transition">
-                        <td class="px-4 py-3 font-medium">
-                            <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-mono font-semibold bg-amber-50 text-amber-700 border border-amber-200">${item.time}</span>
-                        </td>
-                        <td class="px-4 py-3 text-xs font-mono text-slate-500">${item.date}</td>
-                        <td class="px-4 py-3 font-semibold text-slate-800">${item.name}</td>
-                    </tr>
-                `).join('');
-            }
+            hourlyTbody.innerHTML = hourlyData.length === 0
+                ? `<tr><td colspan="3" class="px-4 py-8 text-center text-slate-400">Tidak ada data Hourly yang belum lengkap</td></tr>`
+                : hourlyData.map(item => `
+                    <tr class="hover:bg-slate-50">
+                        <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded font-mono font-semibold bg-amber-50 text-amber-700 border border-amber-200">${item.time}</span></td>
+                        <td class="px-4 py-2.5 font-mono text-slate-500">${item.date}</td>
+                        <td class="px-4 py-2.5 font-semibold text-slate-800">${item.name}</td>
+                    </tr>`).join('');
 
-            if (!dailyData || dailyData.length === 0) {
-                dailyTbody.innerHTML = `<tr><td colspan="3" class="px-4 py-8 text-center text-slate-400"><p class="text-sm font-medium">Tidak ada data Daily yang belum lengkap</p></td></tr>`;
-            } else {
-                dailyTbody.innerHTML = dailyData.map(item => `
-                    <tr class="hover:bg-slate-50/80 transition">
-                        <td class="px-4 py-3 font-semibold text-slate-800">${item.name}</td>
-                        <td class="px-4 py-3 text-center">
-                            <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">${item.type}</span>
-                        </td>
-                        <td class="px-4 py-3 text-right text-xs font-mono text-slate-500">${item.date}</td>
-                    </tr>
-                `).join('');
-            }
+            dailyTbody.innerHTML = dailyData.length === 0
+                ? `<tr><td colspan="3" class="px-4 py-8 text-center text-slate-400">Tidak ada data Daily yang belum lengkap</td></tr>`
+                : dailyData.map(item => `
+                    <tr class="hover:bg-slate-50">
+                        <td class="px-4 py-2.5 font-semibold text-slate-800">${item.name}</td>
+                        <td class="px-4 py-2.5 text-center"><span class="px-2 py-0.5 rounded font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">${item.type}</span></td>
+                        <td class="px-4 py-2.5 text-right font-mono text-slate-500">${item.date}</td>
+                    </tr>`).join('');
 
             const total = hourlyData.length + dailyData.length;
             document.getElementById('hourlyCount').textContent = hourlyData.length;
@@ -486,149 +514,39 @@
             document.getElementById('totalCount').textContent = total;
             document.getElementById('hourlyBadge').textContent = `${hourlyData.length} Items`;
             document.getElementById('dailyBadge').textContent = `${dailyData.length} Items`;
-            document.getElementById('tabBadgeCompleteness').textContent = total;
+            document.getElementById('badgeTabComp').textContent = total;
         }
 
-        function filterData() {
-            const query = (document.getElementById('searchInput').value || '').toLowerCase().trim();
-            const filteredHourly = globalHourly.filter(item => 
-                (item.name || '').toLowerCase().includes(query) || 
-                (item.time || '').toLowerCase().includes(query) ||
-                (item.date || '').toLowerCase().includes(query)
+        function filterCompData() {
+            const q = (document.getElementById('compSearchInput').value || '').toLowerCase().trim();
+            renderCompTables(
+                globalHourly.filter(i => i.rawLine.toLowerCase().includes(q)),
+                globalDaily.filter(i => i.rawLine.toLowerCase().includes(q))
             );
-            const filteredDaily = globalDaily.filter(item => 
-                (item.name || '').toLowerCase().includes(query) ||
-                (item.type || '').toLowerCase().includes(query) ||
-                (item.date || '').toLowerCase().includes(query)
-            );
-            renderTables(filteredHourly, filteredDaily);
-        }
-
-        function parseEvcJson(json) {
-            const anomaliList = Array.isArray(json.anomali) ? json.anomali : [];
-            const allList = Array.isArray(json.semua_pelanggan) ? json.semua_pelanggan : anomaliList;
-
-            evcData = {
-                updated_at: json.updated_at || '-',
-                periode_from: json.periode_from || '-',
-                periode_to: json.periode_to || '-',
-                total_pelanggan: json.total_pelanggan ?? allList.length,
-                total_anomali: json.total_anomali ?? anomaliList.length,
-                anomali: anomaliList,
-                semua_pelanggan: allList
-            };
-
-            document.getElementById('evcTotalCustomers').textContent = evcData.total_pelanggan;
-            document.getElementById('evcTotalAnomaly').textContent = evcData.total_anomali;
-            document.getElementById('tabBadgeEvc').textContent = evcData.total_anomali;
-            document.getElementById('evcPeriodText').textContent = `${evcData.periode_from} s/d ${evcData.periode_to}`;
-            document.getElementById('evcUpdatedText').textContent = `Update JSON: ${evcData.updated_at}`;
-
-            renderEvcTable();
-        }
-
-        function formatRingkasan(ringkasan) {
-            if (!ringkasan) return '<span class="text-xs font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">Normal</span>';
-            if (Array.isArray(ringkasan)) {
-                if (ringkasan.length === 0) return '<span class="text-xs font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">Normal</span>';
-                return ringkasan.map(r => `<span class="inline-block text-xs font-medium text-rose-700 bg-rose-50 px-2 py-0.5 rounded border border-rose-200 mr-1 mb-1">${r}</span>`).join('');
-            }
-            const text = String(ringkasan).trim();
-            if (!text || text === '-' || text.toLowerCase() === 'normal') {
-                return '<span class="text-xs font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">Normal</span>';
-            }
-            return `<span class="inline-block text-xs font-medium text-rose-700 bg-rose-50 px-2 py-0.5 rounded border border-rose-200">${text}</span>`;
-        }
-
-        function renderEvcTable() {
-            const tbody = document.getElementById('evcTableBody');
-            if (!tbody) return;
-
-            const sourceList = evcViewMode === 'anomaly' ? evcData.anomali : evcData.semua_pelanggan;
-            const query = (document.getElementById('evcSearchInput').value || '').toLowerCase().trim();
-
-            const filtered = sourceList.filter(item => {
-                const textBlob = JSON.stringify(item).toLowerCase();
-                return textBlob.includes(query);
-            });
-
-            document.getElementById('evcShowingBadge').textContent = `${filtered.length} Pelanggan`;
-
-            if (filtered.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="5" class="px-4 py-8 text-center text-slate-400"><p class="text-sm font-medium">Tidak ada data EVC yang sesuai filter</p></td></tr>`;
-                return;
-            }
-
-            tbody.innerHTML = filtered.map(item => {
-                const nama = item.nama_pelanggan || item.nama || '-';
-                const kode = item.kode_pelanggan || item.kode || '-';
-                const tipe = item.tipe_evc || item.evc || '-';
-                const pUse = item.p_in_use ?? '-';
-                const imb = item.imb_real ?? '-';
-                const rekP = item.rekomendasi_p ?? '-';
-                const pBase = item.p_base ?? '-';
-                const tBase = item.t_base_c ?? '-';
-                const co2 = item.co2 ?? '-';
-                const n2 = item.n2 ?? '-';
-                const sg = item.sg ?? '-';
-
-                return `
-                    <tr class="hover:bg-slate-50/80 transition align-top">
-                        <td class="px-4 py-3">
-                            <div class="font-semibold text-slate-800">${nama}</div>
-                            <div class="text-xs font-mono text-slate-400 mt-0.5">${kode}</div>
-                        </td>
-                        <td class="px-4 py-3">
-                            <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">${tipe}</span>
-                        </td>
-                        <td class="px-4 py-3 text-xs space-y-1">
-                            <div><span class="text-slate-400">P In Use:</span> <span class="font-mono font-semibold text-slate-700">${pUse}</span></div>
-                            <div><span class="text-slate-400">IMB Real:</span> <span class="font-mono font-semibold text-slate-700">${imb}</span></div>
-                            <div><span class="text-slate-400">Rekomendasi P:</span> <span class="font-mono font-semibold text-indigo-700">${rekP}</span></div>
-                        </td>
-                        <td class="px-4 py-3 text-xs font-mono text-slate-600 space-y-0.5">
-                            <div>Pbase: ${pBase} | Tbase: ${tBase}°C</div>
-                            <div>CO2: ${co2} | N2: ${n2} | SG: ${sg}</div>
-                        </td>
-                        <td class="px-4 py-3">
-                            ${formatRingkasan(item.ringkasan_anomali || item.status || item.alarm)}
-                        </td>
-                    </tr>
-                `;
-            }).join('');
         }
 
         function copyActiveTabWA() {
-            let textWA = "";
+            let text = "";
             let toastMsg = "";
-
-            if (activeTab === 'completeness') {
-                textWA = "=== HOURLY ===\n";
-                globalHourly.forEach(item => { textWA += `${item.rawLine}\n`; });
-                textWA += "\n=== DAILY ===\n";
-                globalDaily.forEach(item => { textWA += `${item.rawLine}\n`; });
-                toastMsg = "Teks Format WA Kelengkapan Data Disalin!";
-            } else {
-                textWA = `*LAPORAN ANOMALI EVC (${evcData.periode_from} s/d ${evcData.periode_to})*\n`;
-                textWA += `Total Anomali: ${evcData.total_anomali} / ${evcData.total_pelanggan} Pelanggan\n\n`;
-                evcData.anomali.forEach((item, idx) => {
-                    const nama = item.nama_pelanggan || item.nama || '-';
-                    const ringkasan = Array.isArray(item.ringkasan_anomali)
-                        ? item.ringkasan_anomali.join(', ')
-                        : (item.ringkasan_anomali || '-');
-                    textWA += `${idx + 1}. *${nama}* (${item.kode_pelanggan || '-'})\n   • P Use: ${item.p_in_use ?? '-'} | IMB: ${item.imb_real ?? '-'} | Rek P: ${item.rekomendasi_p ?? '-'}\n   • Ket: ${ringkasan}\n`;
+            if (activeTab === 'evc') {
+                text = `*MONITORING AMR & EVC (${rawPayload.periode_from || '-'} s/d ${rawPayload.periode_to || '-'})*\n`;
+                text += `Filter: ${activeFilter} (${currentFilteredEvc.length} Pelanggan)\n\n`;
+                currentFilteredEvc.forEach((c, i) => {
+                    text += `${i + 1}. *${c.nama_pelanggan}* [${c.tipe_evc}]\n   • ${c.ringkasan_anomali}\n`;
                 });
                 toastMsg = "Laporan Anomali EVC Berhasil Disalin!";
+            } else {
+                text = "=== HOURLY ===\n";
+                globalHourly.forEach(i => { text += `${i.rawLine}\n`; });
+                text += "\n=== DAILY ===\n";
+                globalDaily.forEach(i => { text += `${i.rawLine}\n`; });
+                toastMsg = "Teks Kelengkapan Data WA Disalin!";
             }
-
-            navigator.clipboard.writeText(textWA.trim()).then(() => {
+            navigator.clipboard.writeText(text.trim()).then(() => {
                 const toast = document.getElementById('copyToast');
-                const toastText = document.getElementById('copyToastText');
-                if (toastText) toastText.textContent = toastMsg;
-                if (toast) {
-                    toast.classList.remove('hidden');
-                    setTimeout(() => toast.classList.add('hidden'), 2500);
-                }
+                document.getElementById('copyToastText').textContent = toastMsg;
+                toast.classList.remove('hidden');
+                setTimeout(() => toast.classList.add('hidden'), 2500);
             });
         }
 
