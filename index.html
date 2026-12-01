@@ -162,6 +162,7 @@
 
         async function fetchLiveData() {
             const icon = document.getElementById('refreshIcon');
+            const badge = document.getElementById('statusBadge');
             if (icon) icon.classList.add('animate-spin');
 
             try {
@@ -173,27 +174,37 @@
                 
                 const now = new Date();
                 document.getElementById('lastUpdated').textContent = `Terakhir Diperbarui: ${now.toLocaleTimeString('id-ID')}`;
+                
+                if (badge) {
+                    badge.className = "inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800";
+                    badge.innerHTML = `<span class="w-2 h-2 mr-1.5 bg-emerald-500 rounded-full animate-pulse"></span>Dashboard Aktif`;
+                }
             } catch (error) {
                 console.error("Gagal memuat data:", error);
-                document.getElementById('lastUpdated').textContent = "Gagal memuat data.txt (Gunakan web server/Live Server)";
+                document.getElementById('lastUpdated').textContent = "Gagal memuat data.txt (Periksa koneksi atau server)";
+                
+                if (badge) {
+                    badge.className = "inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-100 text-rose-800";
+                    badge.innerHTML = `<span class="w-2 h-2 mr-1.5 bg-rose-500 rounded-full"></span>Gagal Memuat Data`;
+                }
             } finally {
                 const currentIcon = document.getElementById('refreshIcon');
                 if (currentIcon) currentIcon.classList.remove('animate-spin');
             }
         }
 
-        // Fungsi pembantu untuk mengonversi string tanggal & waktu ke objek Date
-        function parseDateTime(dateStr, timeStr) {
-            if (dateStr === '-' || timeStr === '--:--') return new Date(0); // Tanggal default jika format tidak valid
+        // Konversi string tanggal (DD/MM/YYYY atau DD-MM-YYYY) & waktu ke objek Date
+        function parseDateTime(dateStr, timeStr = '00:00') {
+            if (!dateStr || dateStr === '-' || timeStr === '--:--') return new Date(0);
 
-            const [day, month, year] = dateStr.split('/');
-            // Pastikan tahun 4 digit. Jika 2 digit, tambahkan '20' (asumsi tahun 2000-an).
+            const parts = dateStr.split(/[\/\-]/);
+            if (parts.length < 3) return new Date(0);
+
+            const [day, month, year] = parts;
             const fullYear = year.length === 2 ? '20' + year : year;
+            const [hours = '0', minutes = '0'] = timeStr.split(':');
 
-            const [hours, minutes] = timeStr.split(':');
-            
-            // Perhatikan urutan Date: Year, Month Index (0-11), Day, Hours, Minutes
-            return new Date(fullYear, parseInt(month) - 1, day, hours, minutes);
+            return new Date(Number(fullYear), Number(month) - 1, Number(day), Number(hours), Number(minutes));
         }
 
         function parseDataText(rawText) {
@@ -244,7 +255,7 @@
                         date: date,
                         name: name,
                         rawLine: trimmed,
-                        timestamp: parseDateTime(date, time) // Simpan objek Date untuk pengurutan
+                        timestamp: parseDateTime(date, time)
                     });
 
                 } else if (currentSection === 'DAILY') {
@@ -272,13 +283,15 @@
                         name: name,
                         type: type,
                         date: date,
-                        rawLine: trimmed
+                        rawLine: trimmed,
+                        timestamp: parseDateTime(date)
                     });
                 }
             });
 
-            // Urutkan data Hourly dari terlama ke terbaru (Ascending)
+            // Urutkan data Hourly dan Daily dari terlama ke terbaru (Ascending)
             hourly.sort((a, b) => a.timestamp - b.timestamp);
+            daily.sort((a, b) => a.timestamp - b.timestamp);
 
             globalHourly = hourly;
             globalDaily = daily;
