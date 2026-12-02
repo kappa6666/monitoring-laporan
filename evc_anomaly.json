@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02 12:46:41",
+  "updated_at": "2026-12-02 13:18:21",
   "periode_from": "12/01/2026",
   "periode_to": "12/02/2026",
   "total_pelanggan": 193,
@@ -7,9 +7,9 @@
   "summary_counts": {
     "IMB": 6,
     "DATA_LUBANG": 0,
-    "BELUM_LENGKAP": 7,
+    "BELUM_LENGKAP": 6,
     "CF_NOL": 0,
-    "RESET_EVC": 0,
+    "RESET_EVC": 1,
     "CROSS_EVC": 0,
     "GAS_PARAM": 0,
     "ALARM_EVC": 12
@@ -820,23 +820,23 @@
       "mode_deteksi_p": "P Biasa (J)",
       "p_in_use": 2.3072,
       "min_p_biasa": 2.0914,
-      "min_p_min": 1.9734,
-      "max_p": 2.3492,
+      "min_p_min": 0.9873,
+      "max_p": 2.3529,
       "imb_real": 0,
       "imb_detail": [],
       "rekomendasi_p": "OK",
-      "status_data": "Tidak lengkap",
+      "status_data": "Lengkap",
       "status_cf": "Aman",
-      "status_reset": "Ok",
+      "status_reset": "Reseting",
       "status_cross": "Aman",
       "gas_config_status": "OK",
-      "alarm_status": "Low Battery (15.1%)",
-      "baterai_pct": 15.1,
+      "alarm_status": "Low Battery (15.0%)",
+      "baterai_pct": 15.0,
       "baterai_volt": 3.49,
       "status_keseluruhan": "ANOMALI",
-      "ringkasan_anomali": "Tidak lengkap | Alarm: Low Battery (15.1%)",
+      "ringkasan_anomali": "Reseting | Alarm: Low Battery (15.0%)",
       "tags": [
-        "BELUM_LENGKAP",
+        "RESET_EVC",
         "ALARM_EVC"
       ],
       "timeline": [
@@ -914,35 +914,35 @@
         },
         {
           "ts": "02.12.2026 09:00",
-          "state": "BELUM_LENGKAP",
-          "prim_vol": 0.0,
-          "vol_diff": 0.0,
-          "cf": 0.0,
-          "p": 0.0
+          "state": "OK",
+          "prim_vol": 59537.0,
+          "vol_diff": 23.1,
+          "cf": 1.9692,
+          "p": 2.1228
         },
         {
           "ts": "02.12.2026 10:00",
-          "state": "BELUM_LENGKAP",
-          "prim_vol": 0.0,
-          "vol_diff": 0.0,
-          "cf": 0.0,
-          "p": 0.0
+          "state": "OK",
+          "prim_vol": 59562.0,
+          "vol_diff": 24.6,
+          "cf": 1.936,
+          "p": 2.1075
         },
         {
           "ts": "02.12.2026 11:00",
-          "state": "BELUM_LENGKAP",
-          "prim_vol": 0.0,
-          "vol_diff": 0.0,
-          "cf": 0.0,
-          "p": 0.0
+          "state": "OK",
+          "prim_vol": 59583.0,
+          "vol_diff": 21.5,
+          "cf": 1.9526,
+          "p": 2.1324
         },
         {
           "ts": "02.12.2026 12:00",
-          "state": "BELUM_LENGKAP",
-          "prim_vol": 0.0,
-          "vol_diff": 0.0,
-          "cf": 0.0,
-          "p": 0.0
+          "state": "RESET_EVC",
+          "prim_vol": 587880.0,
+          "vol_diff": 18.3,
+          "cf": 1.9218,
+          "p": 2.0958
         }
       ]
     },
@@ -12718,23 +12718,23 @@
       "mode_deteksi_p": "P Biasa (J)",
       "p_in_use": 2.3072,
       "min_p_biasa": 2.0914,
-      "min_p_min": 1.9734,
-      "max_p": 2.3492,
+      "min_p_min": 0.9873,
+      "max_p": 2.3529,
       "imb_real": 0,
       "imb_detail": [],
       "rekomendasi_p": "OK",
-      "status_data": "Tidak lengkap",
+      "status_data": "Lengkap",
       "status_cf": "Aman",
-      "status_reset": "Ok",
+      "status_reset": "Reseting",
       "status_cross": "Aman",
       "gas_config_status": "OK",
-      "alarm_status": "Low Battery (15.1%)",
-      "baterai_pct": 15.1,
+      "alarm_status": "Low Battery (15.0%)",
+      "baterai_pct": 15.0,
       "baterai_volt": 3.49,
       "status_keseluruhan": "ANOMALI",
-      "ringkasan_anomali": "Tidak lengkap | Alarm: Low Battery (15.1%)",
+      "ringkasan_anomali": "Reseting | Alarm: Low Battery (15.0%)",
       "tags": [
-        "BELUM_LENGKAP",
+        "RESET_EVC",
         "ALARM_EVC"
       ],
       "timeline": [
@@ -12812,35 +12812,35 @@
         },
         {
           "ts": "02.12.2026 09:00",
-          "state": "BELUM_LENGKAP",
-          "prim_vol": 0.0,
-          "vol_diff": 0.0,
-          "cf": 0.0,
-          "p": 0.0
+          "state": "OK",
+          "prim_vol": 59537.0,
+          "vol_diff": 23.1,
+          "cf": 1.9692,
+          "p": 2.1228
         },
         {
           "ts": "02.12.2026 10:00",
-          "state": "BELUM_LENGKAP",
-          "prim_vol": 0.0,
-          "vol_diff": 0.0,
-          "cf": 0.0,
-          "p": 0.0
+          "state": "OK",
+          "prim_vol": 59562.0,
+          "vol_diff": 24.6,
+          "cf": 1.936,
+          "p": 2.1075
         },
         {
           "ts": "02.12.2026 11:00",
-          "state": "BELUM_LENGKAP",
-          "prim_vol": 0.0,
-          "vol_diff": 0.0,
-          "cf": 0.0,
-          "p": 0.0
+          "state": "OK",
+          "prim_vol": 59583.0,
+          "vol_diff": 21.5,
+          "cf": 1.9526,
+          "p": 2.1324
         },
         {
           "ts": "02.12.2026 12:00",
-          "state": "BELUM_LENGKAP",
-          "prim_vol": 0.0,
-          "vol_diff": 0.0,
-          "cf": 0.0,
-          "p": 0.0
+          "state": "RESET_EVC",
+          "prim_vol": 587880.0,
+          "vol_diff": 18.3,
+          "cf": 1.9218,
+          "p": 2.0958
         }
       ]
     },
