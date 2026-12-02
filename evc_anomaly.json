@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02 17:35:50",
+  "updated_at": "2026-12-02 17:45:43",
   "periode_from": "12/01/2026",
   "periode_to": "12/02/2026",
   "total_pelanggan": 193,
@@ -7,7 +7,7 @@
   "summary_counts": {
     "IMB": 10,
     "DATA_LUBANG": 0,
-    "BELUM_LENGKAP": 24,
+    "BELUM_LENGKAP": 23,
     "CF_NOL": 0,
     "RESET_EVC": 1,
     "CROSS_EVC": 0,
@@ -4481,7 +4481,7 @@
       "imb_real": 0,
       "imb_detail": [],
       "rekomendasi_p": "OK",
-      "status_data": "Tidak lengkap",
+      "status_data": "Lengkap",
       "status_cf": "Aman",
       "status_reset": "Ok",
       "status_cross": "Aman",
@@ -4490,9 +4490,8 @@
       "baterai_pct": 12.8,
       "baterai_volt": 3.48,
       "status_keseluruhan": "ANOMALI",
-      "ringkasan_anomali": "Tidak lengkap | Alarm: Low Battery (12.8%)",
+      "ringkasan_anomali": "Alarm: Low Battery (12.8%)",
       "tags": [
-        "BELUM_LENGKAP",
         "ALARM_EVC"
       ],
       "timeline": [
@@ -4618,19 +4617,19 @@
         },
         {
           "ts": "02.12.2026 15:00",
-          "state": "BELUM_LENGKAP",
-          "prim_vol": 0.0,
-          "vol_diff": 0.0,
-          "cf": 0.0,
-          "p": 0.0
+          "state": "OK",
+          "prim_vol": 281515.0,
+          "vol_diff": 15.6,
+          "cf": 1.9384,
+          "p": 2.0718
         },
         {
           "ts": "02.12.2026 16:00",
-          "state": "BELUM_LENGKAP",
-          "prim_vol": 0.0,
-          "vol_diff": 0.0,
-          "cf": 0.0,
-          "p": 0.0
+          "state": "OK",
+          "prim_vol": 281530.0,
+          "vol_diff": 14.3,
+          "cf": 1.9418,
+          "p": 2.076
         }
       ]
     },
@@ -24696,7 +24695,7 @@
       "imb_real": 0,
       "imb_detail": [],
       "rekomendasi_p": "OK",
-      "status_data": "Tidak lengkap",
+      "status_data": "Lengkap",
       "status_cf": "Aman",
       "status_reset": "Ok",
       "status_cross": "Aman",
@@ -24705,9 +24704,8 @@
       "baterai_pct": 12.8,
       "baterai_volt": 3.48,
       "status_keseluruhan": "ANOMALI",
-      "ringkasan_anomali": "Tidak lengkap | Alarm: Low Battery (12.8%)",
+      "ringkasan_anomali": "Alarm: Low Battery (12.8%)",
       "tags": [
-        "BELUM_LENGKAP",
         "ALARM_EVC"
       ],
       "timeline": [
@@ -24833,19 +24831,19 @@
         },
         {
           "ts": "02.12.2026 15:00",
-          "state": "BELUM_LENGKAP",
-          "prim_vol": 0.0,
-          "vol_diff": 0.0,
-          "cf": 0.0,
-          "p": 0.0
+          "state": "OK",
+          "prim_vol": 281515.0,
+          "vol_diff": 15.6,
+          "cf": 1.9384,
+          "p": 2.0718
         },
         {
           "ts": "02.12.2026 16:00",
-          "state": "BELUM_LENGKAP",
-          "prim_vol": 0.0,
-          "vol_diff": 0.0,
-          "cf": 0.0,
-          "p": 0.0
+          "state": "OK",
+          "prim_vol": 281530.0,
+          "vol_diff": 14.3,
+          "cf": 1.9418,
+          "p": 2.076
         }
       ]
     },
