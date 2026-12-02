@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-02 13:18:21",
+  "updated_at": "2026-12-02 13:36:33",
   "periode_from": "12/01/2026",
   "periode_to": "12/02/2026",
   "total_pelanggan": 193,
-  "total_anomali": 24,
+  "total_anomali": 21,
   "summary_counts": {
     "IMB": 6,
     "DATA_LUBANG": 0,
-    "BELUM_LENGKAP": 6,
+    "BELUM_LENGKAP": 3,
     "CF_NOL": 0,
     "RESET_EVC": 1,
     "CROSS_EVC": 0,
@@ -947,138 +947,6 @@
       ]
     },
     {
-      "nama_pelanggan": "KERAMIK DIAMOND INDUSTRIES PT",
-      "kode_pelanggan": "021/021667616",
-      "tipe_evc": "miniElcor",
-      "mode_deteksi_p": "P Biasa (J)",
-      "p_in_use": 4.1,
-      "min_p_biasa": 4.0312,
-      "min_p_min": 4.0185,
-      "max_p": 4.0667,
-      "imb_real": 0,
-      "imb_detail": [],
-      "rekomendasi_p": "OK",
-      "status_data": "Tidak lengkap",
-      "status_cf": "Aman",
-      "status_reset": "Ok",
-      "status_cross": "Aman",
-      "gas_config_status": "OK",
-      "alarm_status": "OK",
-      "baterai_pct": 33.8,
-      "baterai_volt": 3.52,
-      "status_keseluruhan": "ANOMALI",
-      "ringkasan_anomali": "Tidak lengkap",
-      "tags": [
-        "BELUM_LENGKAP"
-      ],
-      "timeline": [
-        {
-          "ts": "02.12.2026 00:00",
-          "state": "OK",
-          "prim_vol": 5464822.0,
-          "vol_diff": 500.0,
-          "cf": 3.8336,
-          "p": 4.0524
-        },
-        {
-          "ts": "02.12.2026 01:00",
-          "state": "OK",
-          "prim_vol": 5465317.0,
-          "vol_diff": 495.0,
-          "cf": 3.8327,
-          "p": 4.0512
-        },
-        {
-          "ts": "02.12.2026 02:00",
-          "state": "OK",
-          "prim_vol": 5465838.0,
-          "vol_diff": 521.0,
-          "cf": 3.8293,
-          "p": 4.0477
-        },
-        {
-          "ts": "02.12.2026 03:00",
-          "state": "OK",
-          "prim_vol": 5466360.0,
-          "vol_diff": 522.0,
-          "cf": 3.8316,
-          "p": 4.0494
-        },
-        {
-          "ts": "02.12.2026 04:00",
-          "state": "OK",
-          "prim_vol": 5466868.0,
-          "vol_diff": 508.0,
-          "cf": 3.8349,
-          "p": 4.0519
-        },
-        {
-          "ts": "02.12.2026 05:00",
-          "state": "OK",
-          "prim_vol": 5467355.0,
-          "vol_diff": 487.0,
-          "cf": 3.838,
-          "p": 4.0544
-        },
-        {
-          "ts": "02.12.2026 06:00",
-          "state": "OK",
-          "prim_vol": 5467879.0,
-          "vol_diff": 524.0,
-          "cf": 3.8311,
-          "p": 4.0497
-        },
-        {
-          "ts": "02.12.2026 07:00",
-          "state": "OK",
-          "prim_vol": 5468383.0,
-          "vol_diff": 504.0,
-          "cf": 3.8204,
-          "p": 4.0495
-        },
-        {
-          "ts": "02.12.2026 08:00",
-          "state": "OK",
-          "prim_vol": 5468868.0,
-          "vol_diff": 485.0,
-          "cf": 3.7983,
-          "p": 4.0443
-        },
-        {
-          "ts": "02.12.2026 09:00",
-          "state": "OK",
-          "prim_vol": 5469284.0,
-          "vol_diff": 416.0,
-          "cf": 3.7841,
-          "p": 4.0437
-        },
-        {
-          "ts": "02.12.2026 10:00",
-          "state": "OK",
-          "prim_vol": 5469540.0,
-          "vol_diff": 256.0,
-          "cf": 3.767,
-          "p": 4.0448
-        },
-        {
-          "ts": "02.12.2026 11:00",
-          "state": "OK",
-          "prim_vol": 5469889.0,
-          "vol_diff": 349.0,
-          "cf": 3.7626,
-          "p": 4.0312
-        },
-        {
-          "ts": "02.12.2026 12:00",
-          "state": "BELUM_LENGKAP",
-          "prim_vol": 0.0,
-          "vol_diff": 0.0,
-          "cf": 0.0,
-          "p": 0.0
-        }
-      ]
-    },
-    {
       "nama_pelanggan": "KINGDOM INDAH PT",
       "kode_pelanggan": "021/02100358",
       "tipe_evc": "miniElcor",
@@ -1745,138 +1613,6 @@
       ]
     },
     {
-      "nama_pelanggan": "PAKUWON JATI 1 & 2 PT",
-      "kode_pelanggan": "021/02100195",
-      "tipe_evc": "miniElcor",
-      "mode_deteksi_p": "P Biasa (J)",
-      "p_in_use": 2.1016,
-      "min_p_biasa": 1.9623,
-      "min_p_min": 1.9046,
-      "max_p": 2.1178,
-      "imb_real": 0,
-      "imb_detail": [],
-      "rekomendasi_p": "OK",
-      "status_data": "Tidak lengkap",
-      "status_cf": "Aman",
-      "status_reset": "Ok",
-      "status_cross": "Aman",
-      "gas_config_status": "OK",
-      "alarm_status": "OK",
-      "baterai_pct": 32.1,
-      "baterai_volt": 3.5,
-      "status_keseluruhan": "ANOMALI",
-      "ringkasan_anomali": "Tidak lengkap",
-      "tags": [
-        "BELUM_LENGKAP"
-      ],
-      "timeline": [
-        {
-          "ts": "02.12.2026 00:00",
-          "state": "OK",
-          "prim_vol": 424869.0,
-          "vol_diff": 0.0,
-          "cf": 1.9718,
-          "p": 2.1085
-        },
-        {
-          "ts": "02.12.2026 01:00",
-          "state": "OK",
-          "prim_vol": 424869.0,
-          "vol_diff": 0.1,
-          "cf": 1.9731,
-          "p": 2.1058
-        },
-        {
-          "ts": "02.12.2026 02:00",
-          "state": "OK",
-          "prim_vol": 424870.0,
-          "vol_diff": 0.5,
-          "cf": 1.9704,
-          "p": 2.0995
-        },
-        {
-          "ts": "02.12.2026 03:00",
-          "state": "OK",
-          "prim_vol": 424870.0,
-          "vol_diff": 0.1,
-          "cf": 1.9734,
-          "p": 2.1013
-        },
-        {
-          "ts": "02.12.2026 04:00",
-          "state": "OK",
-          "prim_vol": 424870.0,
-          "vol_diff": 0.1,
-          "cf": 1.979,
-          "p": 2.1058
-        },
-        {
-          "ts": "02.12.2026 05:00",
-          "state": "OK",
-          "prim_vol": 424870.0,
-          "vol_diff": 0.0,
-          "cf": 1.9909,
-          "p": 2.1159
-        },
-        {
-          "ts": "02.12.2026 06:00",
-          "state": "OK",
-          "prim_vol": 424870.0,
-          "vol_diff": 0.0,
-          "cf": 1.993,
-          "p": 2.1171
-        },
-        {
-          "ts": "02.12.2026 07:00",
-          "state": "OK",
-          "prim_vol": 424870.0,
-          "vol_diff": 0.0,
-          "cf": 1.9823,
-          "p": 2.1109
-        },
-        {
-          "ts": "02.12.2026 08:00",
-          "state": "OK",
-          "prim_vol": 424871.0,
-          "vol_diff": 0.8,
-          "cf": 1.9571,
-          "p": 2.0926
-        },
-        {
-          "ts": "02.12.2026 09:00",
-          "state": "OK",
-          "prim_vol": 424887.0,
-          "vol_diff": 16.8,
-          "cf": 1.904,
-          "p": 2.0523
-        },
-        {
-          "ts": "02.12.2026 10:00",
-          "state": "OK",
-          "prim_vol": 424935.0,
-          "vol_diff": 47.9,
-          "cf": 1.8091,
-          "p": 1.9623
-        },
-        {
-          "ts": "02.12.2026 11:00",
-          "state": "BELUM_LENGKAP",
-          "prim_vol": 0.0,
-          "vol_diff": 0.0,
-          "cf": 0.0,
-          "p": 0.0
-        },
-        {
-          "ts": "02.12.2026 12:00",
-          "state": "BELUM_LENGKAP",
-          "prim_vol": 0.0,
-          "vol_diff": 0.0,
-          "cf": 0.0,
-          "p": 0.0
-        }
-      ]
-    },
-    {
       "nama_pelanggan": "PENUH DAMAI SEJAHTERA PT",
       "kode_pelanggan": "021/00423504",
       "tipe_evc": "Elcor Plus",
@@ -2272,138 +2008,6 @@
           "vol_diff": 15.5,
           "cf": 2.2151,
           "p": 2.4066
-        }
-      ]
-    },
-    {
-      "nama_pelanggan": "SEGER AGRO NUSANTARA PT",
-      "kode_pelanggan": "021/02100267",
-      "tipe_evc": "miniElcor",
-      "mode_deteksi_p": "Min P (K)",
-      "p_in_use": 3.05,
-      "min_p_biasa": 3.0129,
-      "min_p_min": 2.9291,
-      "max_p": 3.1029,
-      "imb_real": 0,
-      "imb_detail": [],
-      "rekomendasi_p": "OK",
-      "status_data": "Tidak lengkap",
-      "status_cf": "Aman",
-      "status_reset": "Ok",
-      "status_cross": "Aman",
-      "gas_config_status": "OK",
-      "alarm_status": "OK",
-      "baterai_pct": 44.3,
-      "baterai_volt": 3.4,
-      "status_keseluruhan": "ANOMALI",
-      "ringkasan_anomali": "Tidak lengkap",
-      "tags": [
-        "BELUM_LENGKAP"
-      ],
-      "timeline": [
-        {
-          "ts": "02.12.2026 00:00",
-          "state": "OK",
-          "prim_vol": 2354573.0,
-          "vol_diff": 0.0,
-          "cf": 2.9411,
-          "p": 3.0955
-        },
-        {
-          "ts": "02.12.2026 01:00",
-          "state": "OK",
-          "prim_vol": 2354573.0,
-          "vol_diff": 0.0,
-          "cf": 2.9443,
-          "p": 3.0955
-        },
-        {
-          "ts": "02.12.2026 02:00",
-          "state": "OK",
-          "prim_vol": 2354573.0,
-          "vol_diff": 0.0,
-          "cf": 2.9444,
-          "p": 3.094
-        },
-        {
-          "ts": "02.12.2026 03:00",
-          "state": "OK",
-          "prim_vol": 2354573.0,
-          "vol_diff": 0.0,
-          "cf": 2.9447,
-          "p": 3.0926
-        },
-        {
-          "ts": "02.12.2026 04:00",
-          "state": "OK",
-          "prim_vol": 2354573.0,
-          "vol_diff": 0.0,
-          "cf": 2.9466,
-          "p": 3.0926
-        },
-        {
-          "ts": "02.12.2026 05:00",
-          "state": "OK",
-          "prim_vol": 2354573.0,
-          "vol_diff": 0.0,
-          "cf": 2.9502,
-          "p": 3.0938
-        },
-        {
-          "ts": "02.12.2026 06:00",
-          "state": "OK",
-          "prim_vol": 2354573.0,
-          "vol_diff": 0.0,
-          "cf": 2.9527,
-          "p": 3.0948
-        },
-        {
-          "ts": "02.12.2026 07:00",
-          "state": "OK",
-          "prim_vol": 2354573.0,
-          "vol_diff": 0.0,
-          "cf": 2.9478,
-          "p": 3.098
-        },
-        {
-          "ts": "02.12.2026 08:00",
-          "state": "OK",
-          "prim_vol": 2354573.0,
-          "vol_diff": 0.0,
-          "cf": 2.9128,
-          "p": 3.0891
-        },
-        {
-          "ts": "02.12.2026 09:00",
-          "state": "OK",
-          "prim_vol": 2354573.0,
-          "vol_diff": 0.0,
-          "cf": 2.8655,
-          "p": 3.0881
-        },
-        {
-          "ts": "02.12.2026 10:00",
-          "state": "OK",
-          "prim_vol": 2354614.0,
-          "vol_diff": 41.0,
-          "cf": 2.7712,
-          "p": 2.9291
-        },
-        {
-          "ts": "02.12.2026 11:00",
-          "state": "BELUM_LENGKAP",
-          "prim_vol": 0.0,
-          "vol_diff": 0.0,
-          "cf": 0.0,
-          "p": 0.0
-        },
-        {
-          "ts": "02.12.2026 12:00",
-          "state": "BELUM_LENGKAP",
-          "prim_vol": 0.0,
-          "vol_diff": 0.0,
-          "cf": 0.0,
-          "p": 0.0
         }
       ]
     },
@@ -13760,13 +13364,13 @@
       "tipe_evc": "miniElcor",
       "mode_deteksi_p": "P Biasa (J)",
       "p_in_use": 4.1,
-      "min_p_biasa": 4.0312,
-      "min_p_min": 4.0185,
+      "min_p_biasa": 4.0262,
+      "min_p_min": 4.0178,
       "max_p": 4.0667,
       "imb_real": 0,
       "imb_detail": [],
       "rekomendasi_p": "OK",
-      "status_data": "Tidak lengkap",
+      "status_data": "Lengkap",
       "status_cf": "Aman",
       "status_reset": "Ok",
       "status_cross": "Aman",
@@ -13774,11 +13378,9 @@
       "alarm_status": "OK",
       "baterai_pct": 33.8,
       "baterai_volt": 3.52,
-      "status_keseluruhan": "ANOMALI",
-      "ringkasan_anomali": "Tidak lengkap",
-      "tags": [
-        "BELUM_LENGKAP"
-      ],
+      "status_keseluruhan": "NORMAL",
+      "ringkasan_anomali": "Normal",
+      "tags": [],
       "timeline": [
         {
           "ts": "02.12.2026 00:00",
@@ -13878,11 +13480,11 @@
         },
         {
           "ts": "02.12.2026 12:00",
-          "state": "BELUM_LENGKAP",
-          "prim_vol": 0.0,
-          "vol_diff": 0.0,
-          "cf": 0.0,
-          "p": 0.0
+          "state": "OK",
+          "prim_vol": 5470291.0,
+          "vol_diff": 402.0,
+          "cf": 3.7605,
+          "p": 4.0262
         }
       ]
     },
@@ -17554,7 +17156,7 @@
       "imb_real": 0,
       "imb_detail": [],
       "rekomendasi_p": "OK",
-      "status_data": "Tidak lengkap",
+      "status_data": "Lengkap",
       "status_cf": "Aman",
       "status_reset": "Ok",
       "status_cross": "Aman",
@@ -17562,11 +17164,9 @@
       "alarm_status": "OK",
       "baterai_pct": 32.1,
       "baterai_volt": 3.5,
-      "status_keseluruhan": "ANOMALI",
-      "ringkasan_anomali": "Tidak lengkap",
-      "tags": [
-        "BELUM_LENGKAP"
-      ],
+      "status_keseluruhan": "NORMAL",
+      "ringkasan_anomali": "Normal",
+      "tags": [],
       "timeline": [
         {
           "ts": "02.12.2026 00:00",
@@ -17658,19 +17258,19 @@
         },
         {
           "ts": "02.12.2026 11:00",
-          "state": "BELUM_LENGKAP",
-          "prim_vol": 0.0,
-          "vol_diff": 0.0,
-          "cf": 0.0,
-          "p": 0.0
+          "state": "OK",
+          "prim_vol": 424978.0,
+          "vol_diff": 42.6,
+          "cf": 1.8219,
+          "p": 1.9799
         },
         {
           "ts": "02.12.2026 12:00",
-          "state": "BELUM_LENGKAP",
-          "prim_vol": 0.0,
-          "vol_diff": 0.0,
-          "cf": 0.0,
-          "p": 0.0
+          "state": "OK",
+          "prim_vol": 425020.0,
+          "vol_diff": 41.7,
+          "cf": 1.8286,
+          "p": 1.9853
         }
       ]
     },
@@ -21849,13 +21449,13 @@
       "tipe_evc": "miniElcor",
       "mode_deteksi_p": "Min P (K)",
       "p_in_use": 3.05,
-      "min_p_biasa": 3.0129,
-      "min_p_min": 2.9291,
+      "min_p_biasa": 2.9305,
+      "min_p_min": 2.9234,
       "max_p": 3.1029,
       "imb_real": 0,
       "imb_detail": [],
       "rekomendasi_p": "OK",
-      "status_data": "Tidak lengkap",
+      "status_data": "Lengkap",
       "status_cf": "Aman",
       "status_reset": "Ok",
       "status_cross": "Aman",
@@ -21863,11 +21463,9 @@
       "alarm_status": "OK",
       "baterai_pct": 44.3,
       "baterai_volt": 3.4,
-      "status_keseluruhan": "ANOMALI",
-      "ringkasan_anomali": "Tidak lengkap",
-      "tags": [
-        "BELUM_LENGKAP"
-      ],
+      "status_keseluruhan": "NORMAL",
+      "ringkasan_anomali": "Normal",
+      "tags": [],
       "timeline": [
         {
           "ts": "02.12.2026 00:00",
@@ -21959,19 +21557,19 @@
         },
         {
           "ts": "02.12.2026 11:00",
-          "state": "BELUM_LENGKAP",
-          "prim_vol": 0.0,
-          "vol_diff": 0.0,
-          "cf": 0.0,
-          "p": 0.0
+          "state": "OK",
+          "prim_vol": 2354696.0,
+          "vol_diff": 82.0,
+          "cf": 2.7299,
+          "p": 2.9238
         },
         {
           "ts": "02.12.2026 12:00",
-          "state": "BELUM_LENGKAP",
-          "prim_vol": 0.0,
-          "vol_diff": 0.0,
-          "cf": 0.0,
-          "p": 0.0
+          "state": "OK",
+          "prim_vol": 2354778.0,
+          "vol_diff": 82.0,
+          "cf": 2.736,
+          "p": 2.9234
         }
       ]
     },
