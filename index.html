@@ -175,6 +175,53 @@ footer{max-width:1280px;margin:0 auto;padding:0 24px 34px;color:var(--muted);fon
   .login-shell{padding:24px 20px}.donut-wrap{flex-direction:column;align-items:flex-start}
 }
 @media print{.toolbar,.pager,.login-shell,.overlay,.drawer{display:none!important}body{background:#fff}.card{box-shadow:none}}
+
+/* ===== v2 bottom redesign: satu fokus per baris, detail on demand ===== */
+.toolbar{padding:14px 16px}
+.pills{margin-top:10px}
+.pill{padding:5px 11px;font-size:12.5px;border-color:#e2e8f0;color:#475467}
+.pill.active{background:#0a2540}
+.table-head{padding:18px 20px 6px;border-bottom:0}
+.table-head h2{font-size:18px;letter-spacing:-.01em}
+.table-sub{color:var(--muted);font-size:13px;margin-top:2px}
+table{min-width:720px}
+thead th{position:sticky;top:0;z-index:1;padding:10px 20px;background:#fff;border-bottom:1px solid var(--line);font-size:11px}
+thead th.num-h,tbody td.num{text-align:right}
+tbody td{padding:14px 20px;vertical-align:middle;border-bottom:1px solid #f1f5f9}
+tbody tr.anomali{box-shadow:none}
+tbody tr:nth-child(even){background:#fbfcfe}
+tbody tr:hover{background:#f2f7fd}
+.cust-name{font-size:14.5px;font-weight:700;letter-spacing:.01em;line-height:1.35}
+.cust-sub{font-size:12px}
+.status-dot{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:13px;white-space:nowrap}
+.status-dot i{width:8px;height:8px;border-radius:50%;background:#12b76a;flex:0 0 8px}
+.status-dot.bad{color:#b42318}.status-dot.bad i{background:#f04438}
+.finding-main{font-weight:650;color:#1d2939;line-height:1.4}
+.finding-sub{color:var(--muted);font-size:12.5px;margin-top:2px;line-height:1.4}
+.cond{font-variant-numeric:tabular-nums;white-space:nowrap;color:#344054}
+.cond b{color:#1d2939}
+.cond small{display:block;color:var(--muted);font-size:12px;margin-top:1px}
+.chev{color:#98a2b3;font-size:20px;text-align:right;width:36px}
+tbody tr:hover .chev{color:var(--blue)}
+/* drawer: verdict dulu, lalu angka kunci, lalu checklist */
+.drawer{width:min(520px,100vw)}
+.verdict{border-radius:12px;padding:14px 16px;margin-bottom:18px;font-size:14.5px;line-height:1.55}
+.verdict.bad{background:#fef3f2;border:1px solid #fecdca;color:#7a271a}
+.verdict.good{background:var(--green-bg);border:1px solid #a6f4c5;color:#05603a}
+.verdict b{display:block;font-size:15.5px;margin-bottom:2px}
+.keynums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+.keynum{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:12px}
+.keynum .k{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.keynum .v{font-size:19px;font-weight:800;margin-top:3px;font-variant-numeric:tabular-nums}
+.keynum .s{font-size:12px;color:var(--muted)}
+.keynum .v.bad{color:var(--red)}
+.checklist{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.check-row{display:flex;justify-content:space-between;gap:16px;padding:11px 14px;font-size:13.5px}
+.check-row:nth-child(even){background:#fbfcfe}
+.check-row .k{color:#475467}
+.check-row .v{font-weight:700;text-align:right}
+.check-row .v.bad{color:var(--red)}.check-row .v.good{color:var(--green)}
+@media(max-width:640px){tbody td,thead th{padding-left:14px;padding-right:14px}.keynums{grid-template-columns:1fr 1fr 1fr}}
 </style>
 </head>
 <body>
@@ -277,14 +324,14 @@ footer{max-width:1280px;margin:0 auto;padding:0 24px 34px;color:var(--muted);fon
 
     <section class="card table-card">
       <div class="table-head">
-        <h2>Daftar pelanggan</h2>
+        <div><h2>Daftar pelanggan</h2><div class="table-sub">Klik satu baris untuk melihat detailnya.</div></div>
         <span class="count-note" id="count-note"></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr>
-            <th>Pelanggan</th><th>Status</th><th>Kategori temuan</th><th>Ringkasan</th>
-            <th>Baterai</th><th>Tekanan (bar)</th><th>Data / CF</th>
+            <th style="width:34%">Pelanggan</th><th>Temuan utama</th>
+            <th class="num-h" style="width:19%">Baterai · Tekanan</th><th aria-label="Detail"></th>
           </tr></thead>
           <tbody id="tbody"></tbody>
         </table>
@@ -608,30 +655,30 @@ function renderTable(){
     const tdName = el("td");
     tdName.appendChild(el("div","cust-name",c.nama));
     tdName.appendChild(el("div","cust-sub",[c.kode, c.tipe].filter(Boolean).join(" · ") || "—"));
-    const tdStatus = el("td");
-    tdStatus.appendChild(el("span","badge " + (c.status==="ANOMALI" ? "anomali" : "normal"),c.status));
-    const sev = severity(c);
-    if (sev){ tdStatus.appendChild(document.createTextNode(" "));
-      tdStatus.appendChild(el("span","badge sev-"+sev,sev.toUpperCase())); }
-    const tdCat = el("td"); const chips = el("div","chips");
-    if (c.kategori.length) c.kategori.forEach(k=>chips.appendChild(el("span","chip",(KATEGORI[k]||{}).label || k)));
-    else chips.appendChild(el("span","chip","—"));
-    tdCat.appendChild(chips);
-    const tdSum = el("td","summary-cell",c.ringkasan);
-    const tdBat = el("td","num");
-    if (c.batPct === null || c.batPct === undefined) tdBat.textContent = "—";
-    else {
-      const b = el("span", c.batPct < 20 ? "bat-low" : "", fmtNum(c.batPct,1) + "%");
-      tdBat.appendChild(b);
-      if (c.batVolt) tdBat.appendChild(el("small",null,fmtNum(c.batVolt,2) + " V"));
+    const tdFind = el("td");
+    const st = el("span","status-dot" + (c.status==="ANOMALI" ? " bad" : ""));
+    st.appendChild(el("i"));
+    st.appendChild(document.createTextNode(c.status==="ANOMALI" ? "Anomali" : "Normal"));
+    tdFind.appendChild(st);
+    if (c.status==="ANOMALI"){
+      const cats = c.kategori.map(k=>(KATEGORI[k]||{}).label || k);
+      tdFind.appendChild(el("div","finding-main", cats[0] || "Perlu diperiksa"));
+      const rest = [];
+      if (cats.length>1) rest.push("+" + (cats.length-1) + " temuan lain: " + cats.slice(1).join(", "));
+      if (c.ringkasan && c.ringkasan!=="Normal") rest.push(c.ringkasan);
+      if (rest.length) tdFind.appendChild(el("div","finding-sub", rest.join(" · ")));
+    } else {
+      tdFind.appendChild(el("div","finding-sub","Tidak ada temuan periode ini"));
     }
-    const tdP = el("td","num");
-    tdP.appendChild(document.createTextNode(fmtNum(c.minP,2) + " – " + fmtNum(c.maxP,2)));
-    tdP.appendChild(el("small",null,"P in use " + fmtNum(c.pInUse,2)));
-    const tdData = el("td","num");
-    tdData.appendChild(document.createTextNode(c.statusData));
-    tdData.appendChild(el("small",null,"CF: " + c.statusCf));
-    tr.append(tdName, tdStatus, tdCat, tdSum, tdBat, tdP, tdData);
+    const tdCond = el("td","num cond");
+    if (c.batPct===null || c.batPct===undefined) tdCond.appendChild(document.createTextNode("—"));
+    else {
+      const b = el("b", c.batPct<20 ? "bat-low" : "", fmtNum(c.batPct,1)+"%");
+      tdCond.append(b, document.createTextNode(" baterai"));
+    }
+    tdCond.appendChild(el("small",null,"Tekanan "+fmtNum(c.minP,2)+"–"+fmtNum(c.maxP,2)+" bar"));
+    const tdChev = el("td","chev","›");
+    tr.append(tdName, tdFind, tdCond, tdChev);
     tr.addEventListener("click",()=>openDetail(c));
     tr.addEventListener("keydown",e=>{ if (e.key==="Enter" || e.key===" "){ e.preventDefault(); openDetail(c); } });
     tbody.appendChild(tr);
@@ -666,64 +713,54 @@ function openDetail(c){
   head.appendChild(close);
   const body = el("div","drawer-body");
 
-  const secFind = el("section","detail-sec");
-  secFind.appendChild(el("h4",null,"Temuan analisa"));
-  if (c.status === "ANOMALI"){
-    if (c.kategori.length){
-      for (const k of c.kategori){
-        const f = el("div","finding");
-        f.appendChild(el("b",null,(KATEGORI[k]||{}).label || k));
-        const subs = (c.sub[k] || []).join(", ");
-        f.appendChild(el("p",null,((KATEGORI[k]||{}).desc || "") + (subs ? " — sub-sebab: " + subs : "")));
-        secFind.appendChild(f);
-      }
-    } else {
-      const f = el("div","finding"); f.appendChild(el("b",null,"Anomali"));
-      f.appendChild(el("p",null,c.ringkasan)); secFind.appendChild(f);
-    }
-    const p = el("p",null,"Ringkasan bot: " + c.ringkasan);
-    p.style.color = "var(--muted)"; p.style.fontSize = "13.5px"; secFind.appendChild(p);
+  const verdict = el("div","verdict " + (c.status==="ANOMALI" ? "bad" : "good"));
+  if (c.status==="ANOMALI"){
+    const cats = c.kategori.map(k=>(KATEGORI[k]||{}).label || k);
+    verdict.appendChild(el("b",null,"Perlu perhatian: " + (cats.join(", ") || "anomali")));
+    verdict.appendChild(document.createTextNode(c.ringkasan && c.ringkasan!=="Normal" ? c.ringkasan : "Lihat pemeriksaan di bawah."));
   } else {
-    secFind.appendChild(el("div","ok-box","✓ Normal — tidak ada temuan pada periode analisa ini."));
+    verdict.appendChild(el("b",null,"Normal"));
+    verdict.appendChild(document.createTextNode("Tidak ada temuan pada periode analisa ini."));
   }
-  body.appendChild(secFind);
+  body.appendChild(verdict);
+
+  const keynums = el("div","keynums");
+  const kn = (k,v,sub,bad)=>{
+    const d = el("div","keynum");
+    d.append(el("div","k",k), el("div","v"+(bad?" bad":""),v));
+    if (sub) d.appendChild(el("div","s",sub));
+    return d;
+  };
+  keynums.append(
+    kn("Baterai", c.batPct==null ? "—" : fmtNum(c.batPct,1)+"%", c.batVolt ? fmtNum(c.batVolt,2)+" V" : "", c.batPct!=null && c.batPct<20),
+    kn("Tekanan", fmtNum(c.minP,2)+"–"+fmtNum(c.maxP,2), "bar · P in use "+fmtNum(c.pInUse,2)),
+    kn("IMB", fmtNum(c.imb)+" jam", Number(c.imb)>0 ? "terdeteksi" : "tidak ada", Number(c.imb)>0)
+  );
+  body.appendChild(keynums);
 
   const secStatus = el("section","detail-sec");
-  secStatus.appendChild(el("h4",null,"Status pemeriksaan"));
-  const kv1 = el("div","kv");
-  kv1.append(
-    kvItem("Kelengkapan data", c.statusData, badIf(c.statusData!=="Lengkap")),
-    kvItem("Correction factor", c.statusCf, badIf(c.statusCf!=="Aman")),
-    kvItem("Resetting EVC", c.statusReset, badIf(c.statusReset!=="Ok")),
-    kvItem("Cross / ganti EVC", c.statusCross, badIf(c.statusCross!=="Aman")),
-    kvItem("Parameter gas", c.gas, badIf(c.gas!=="OK")),
-    kvItem("Alarm alat", c.alarm, badIf(c.alarm!=="OK"))
+  secStatus.appendChild(el("h4",null,"Hasil pemeriksaan"));
+  const list = el("div","checklist");
+  const row = (k,v,ok)=>{
+    const r = el("div","check-row");
+    r.append(el("span","k",k), el("span","v "+(ok?"good":"bad"),v));
+    return r;
+  };
+  list.append(
+    row("Kelengkapan data", c.statusData, c.statusData==="Lengkap"),
+    row("Correction factor", c.statusCf, c.statusCf==="Aman"),
+    row("Alarm alat", c.alarm, c.alarm==="OK"),
+    row("Resetting EVC", c.statusReset, c.statusReset==="Ok"),
+    row("Cross / ganti EVC", c.statusCross, c.statusCross==="Aman"),
+    row("Parameter gas", c.gas, c.gas==="OK"),
+    row("Rekomendasi P in use", c.rekomP, c.rekomP==="OK")
   );
-  secStatus.appendChild(kv1); body.appendChild(secStatus);
-
-  const secMeas = el("section","detail-sec");
-  secMeas.appendChild(el("h4",null,"Pengukuran & konfigurasi"));
-  const kv2 = el("div","kv");
-  kv2.append(
-    kvItem("Tekanan minimum", fmtNum(c.minP,3) + " bar"),
-    kvItem("Tekanan maksimum", fmtNum(c.maxP,3) + " bar"),
-    kvItem("P in use (batas IMB)", fmtNum(c.pInUse,3) + " bar" + (c.modeP ? " · " + c.modeP : "")),
-    kvItem("Rekomendasi P in use", c.rekomP, badIf(c.rekomP!=="OK")),
-    kvItem("IMB terdeteksi", fmtNum(c.imb) + " jam", badIf(Number(c.imb)>0)),
-    kvItem("Baterai EVC",
-      (c.batPct==null ? "—" : fmtNum(c.batPct,1) + "%") + (c.batVolt ? " · " + fmtNum(c.batVolt,2) + " V" : ""),
-      badIf(c.batPct!=null && c.batPct<20))
-  );
-  secMeas.appendChild(kv2);
+  secStatus.appendChild(list);
   if (c.imbDetail && c.imbDetail.length){
-    const p = el("p",null,"Jam IMB terdeteksi: " + c.imbDetail.join(", "));
-    p.style.color = "var(--muted)"; p.style.fontSize = "13.5px"; secMeas.appendChild(p);
+    const p = el("p",null,"Jam IMB: " + c.imbDetail.join(", "));
+    p.style.cssText="color:var(--muted);font-size:13px;margin:10px 0 0"; secStatus.appendChild(p);
   }
-  if (c.tags.length){
-    const p = el("p",null,"Tag analisa: " + c.tags.join(", "));
-    p.style.color = "var(--muted)"; p.style.fontSize = "13.5px"; secMeas.appendChild(p);
-  }
-  body.appendChild(secMeas);
+  body.appendChild(secStatus);
 
   if (c.timeline && c.timeline.length){
     const secTl = el("section","detail-sec");
