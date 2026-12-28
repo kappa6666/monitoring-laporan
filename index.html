@@ -1,13 +1,553 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Portal Operasional</title>
-<meta http-equiv="refresh" content="0; url=https://app.pgnsolution-surabaya.workers.dev/">
-<script>location.replace("https://app.pgnsolution-surabaya.workers.dev/");</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>EVC Anomaly v2 — Mode Pengembang</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --brand: #1e3a5f;
+      --brand-soft: #e0ecff;
+      --warn-bg: #fee2e2;
+      --warn-ink: #991b1b;
+      --amber-bg: #fef3c7;
+      --amber-ink: #92400e;
+      --ok-bg: #dcfce7;
+      --ok-ink: #166534;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    .wrap { max-width: 1100px; margin: 0 auto; }
+    header {
+      background: var(--brand);
+      color: #fff;
+      padding: 18px 22px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.25rem; }
+    header p { margin: 0; font-size: 0.9rem; opacity: 0.9; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+    }
+    .banner {
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+    }
+    .banner.warn { background: var(--amber-bg); color: var(--amber-ink); border: 1px solid #f59e0b; }
+    .banner.err { background: var(--warn-bg); color: var(--warn-ink); border: 1px solid #ef4444; }
+    .banner.info { background: var(--brand-soft); color: var(--brand); border: 1px solid #93c5fd; }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    input[type="text"], input[type="password"], input[type="search"] {
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+    button {
+      padding: 7px 12px;
+      border: 1px solid var(--brand);
+      background: var(--brand);
+      color: #fff;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    button.ghost {
+      background: #fff;
+      color: var(--brand);
+    }
+    button.pill {
+      background: #fff;
+      color: var(--ink);
+      border-color: var(--line);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 0.8rem;
+    }
+    button.pill.active {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+    }
+    .stat {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .stat .label { font-size: 0.78rem; color: var(--muted); }
+    .stat .val { font-size: 1.25rem; font-weight: 700; }
+    .badge {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 2px 9px;
+      margin: 2px 4px 2px 0;
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: var(--brand-soft);
+      color: var(--brand);
+    }
+    .badge.anom { background: var(--warn-bg); color: var(--warn-ink); }
+    .badge.ok { background: var(--ok-bg); color: var(--ok-ink); }
+    .badge.fb { background: var(--amber-bg); color: var(--amber-ink); }
+    .meta { font-size: 0.82rem; color: var(--muted); margin-top: 6px; }
+    .hidden { display: none; }
+    details summary { cursor: pointer; font-weight: 600; font-size: 0.9rem; }
+    pre {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px;
+      overflow-x: auto;
+      font-size: 0.8rem;
+      white-space: pre-wrap;
+    }
+  </style>
 </head>
 <body>
-<p>Mengalihkan ke <a href="https://app.pgnsolution-surabaya.workers.dev/">Portal Operasional</a>...</p>
+<div class="wrap">
+  <header>
+    <h1>EVC Anomaly v2 — Mode Pengembang</h1>
+    <p id="subjudul">Memuat sumber data...</p>
+  </header>
+
+  <div id="pesan"></div>
+
+  <section id="panel-dekripsi" class="card hidden">
+    <h2 style="margin:0 0 8px;font-size:1rem;">Data Terenkripsi — Dekripsi di Browser</h2>
+    <p style="margin:0 0 10px;font-size:0.86rem;color:#475569;">
+      Kredensial hanya dipakai di memori browser (WebCrypto AES-256-GCM + PBKDF2) dan tidak disimpan.
+    </p>
+    <div class="controls">
+      <input id="inp-user" type="text" placeholder="DASH_USER">
+      <input id="inp-pass" type="password" placeholder="DASH_PASS">
+      <button id="btn-dekripsi" type="button">Dekripsi</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="controls">
+      <button id="btn-muat-nyata" class="ghost" type="button">Muat evc_anomaly2.json</button>
+      <button id="btn-muat-demo" class="ghost" type="button">Mode Demo (?demo=1)</button>
+      <label style="font-size:0.84rem;color:#475569;">
+        Buka JSON lokal:
+        <input id="inp-file-json" type="file" accept=".json,.txt">
+      </label>
+      <label style="font-size:0.84rem;color:#475569;">
+        Bandingkan data2.txt (opsional):
+        <input id="inp-file-data2" type="file" accept=".txt">
+      </label>
+    </div>
+    <div id="note-data2" class="hidden">
+      <p style="margin:0 0 6px;font-size:0.82rem;color:#475569;">
+        Catatan cakupan: <code>data2.txt</code> hourly biasanya hanya mencatat jam kosong pertama,
+        sedangkan kategori <code>KELENGKAPAN</code> menghitung seluruh jam kosong/lubang.
+      </p>
+      <pre id="isi-data2"></pre>
+    </div>
+  </section>
+
+  <section id="panel-ringkas" class="card hidden"></section>
+
+  <section id="panel-filter" class="card hidden">
+    <div class="controls">
+      <input id="inp-cari" type="search" placeholder="Cari nama pelanggan..." style="min-width:220px;">
+      <label style="font-size:0.85rem;">
+        <input id="chk-anomali-saja" type="checkbox"> Anomali saja
+      </label>
+    </div>
+    <div id="filter-pills" class="controls"></div>
+  </section>
+
+  <section id="daftar"></section>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  // Field envelope disesuaikan 28 Des 2026 dengan encrypt_aes_gcm di update_dev.py:
+  // {"v":1,"alg":"AES-256-GCM","iter":100000,"salt":...,"iv":...,"ct":...}
+  const ENVELOPE_CONFIG = {
+    iterations: 100000,
+    hash: "SHA-256",
+    fieldSalt: "salt",
+    fieldIv: "iv",
+    fieldCipher: "ct",
+    // "user:pass" atau "pass" — pastikan cocok persis dengan helper update.py
+    formatPassphrase: (user, pass) => `${user}:${pass}`,
+  };
+
+  let dataAktif = null;
+  let envelopeTertahan = null;
+  let filterKategori = "SEMUA";
+
+  const el = (tag, attrs = {}, children = []) => {
+    const node = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (k === "class") node.className = v;
+      else if (k === "text") node.textContent = v;
+      else if (k.startsWith("on") && typeof v === "function") node.addEventListener(k.slice(2), v);
+      else node.setAttribute(k, v);
+    }
+    for (const c of children) {
+      if (typeof c === "string") node.appendChild(document.createTextNode(c));
+      else if (c) node.appendChild(c);
+    }
+    return node;
+  };
+
+  const bersihkan = (node) => { while (node.firstChild) node.removeChild(node.firstChild); };
+
+  const tampilPesan = (teks, tipe = "info") => {
+    const box = document.getElementById("pesan");
+    bersihkan(box);
+    if (!teks) return;
+    box.appendChild(el("div", { class: `banner ${tipe}`, text: teks }));
+  };
+
+  const base64KeBytes = (b64) => {
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return bytes;
+  };
+
+  const adalahEnvelopeTerenkripsi = (obj) => {
+    if (!obj || typeof obj !== "object") return false;
+    return (
+      !Array.isArray(obj.semua_pelanggan) &&
+      typeof obj[ENVELOPE_CONFIG.fieldIv] === "string" &&
+      typeof obj[ENVELOPE_CONFIG.fieldCipher] === "string" &&
+      typeof obj[ENVELOPE_CONFIG.fieldSalt] === "string"
+    );
+  };
+
+  const dekripsiEnvelope = async (env, user, pass) => {
+    if (!window.crypto || !window.crypto.subtle) {
+      throw new Error("WebCrypto tidak tersedia (buka lewat HTTPS atau http://localhost).");
+    }
+    const enc = new TextEncoder();
+    const passphrase = ENVELOPE_CONFIG.formatPassphrase(user, pass);
+    const keyMat = await crypto.subtle.importKey(
+      "raw",
+      enc.encode(passphrase),
+      "PBKDF2",
+      false,
+      ["deriveKey"]
+    );
+    const salt = base64KeBytes(env[ENVELOPE_CONFIG.fieldSalt]);
+    const iv = base64KeBytes(env[ENVELOPE_CONFIG.fieldIv]);
+    const cipher = base64KeBytes(env[ENVELOPE_CONFIG.fieldCipher]);
+    const key = await crypto.subtle.deriveKey(
+      {
+        name: "PBKDF2",
+        salt,
+        iterations: Number(env.iter || env.iterations || ENVELOPE_CONFIG.iterations),
+        hash: ENVELOPE_CONFIG.hash,
+      },
+      keyMat,
+      { name: "AES-GCM", length: 256 },
+      false,
+      ["decrypt"]
+    );
+    const plainBuf = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, key, cipher);
+    return JSON.parse(new TextDecoder().decode(plainBuf));
+  };
+
+  const namaPelanggan = (rec) => {
+    if (rec && typeof rec.nama_pelanggan === "string" && rec.nama_pelanggan.trim()) {
+      return rec.nama_pelanggan;
+    }
+    if (rec && typeof rec.nama === "string" && rec.nama.trim()) {
+      return rec.nama;
+    }
+    return "(tanpa nama)";
+  };
+
+  const renderRingkasan = (d) => {
+    const box = document.getElementById("panel-ringkas");
+    bersihkan(box);
+    box.classList.remove("hidden");
+
+    const daftarAll = Array.isArray(d.semua_pelanggan) ? d.semua_pelanggan : [];
+    const totalAnom = typeof d.total_anomali === "number"
+      ? d.total_anomali
+      : (Array.isArray(d.anomali) ? d.anomali.length : daftarAll.filter((x) => x.status_keseluruhan === "ANOMALI").length);
+
+    box.appendChild(el("div", { class: "grid" }, [
+      el("div", { class: "stat" }, [
+        el("div", { class: "label", text: "Total Pelanggan" }),
+        el("div", { class: "val", text: String(d.total_pelanggan ?? daftarAll.length) }),
+      ]),
+      el("div", { class: "stat" }, [
+        el("div", { class: "label", text: "Anomali" }),
+        el("div", { class: "val", text: String(totalAnom) }),
+      ]),
+      el("div", { class: "stat" }, [
+        el("div", { class: "label", text: "Versi Skema" }),
+        el("div", { class: "val", style: "font-size:0.95rem;", text: String(d.versi || "-") }),
+      ]),
+      el("div", { class: "stat" }, [
+        el("div", { class: "label", text: "Updated At" }),
+        el("div", { class: "val", style: "font-size:0.9rem;", text: String(d.updated_at || "-") }),
+      ]),
+    ]));
+
+    const detKat = el("details", { style: "margin-top:10px;", open: "open" }, [
+      el("summary", { text: "Ringkasan 12 Kategori Kanonis & Perbandingan Tag" }),
+    ]);
+
+    const wrapKat = el("div", { style: "margin-top:6px;" });
+    for (const [k, v] of Object.entries(d.summary_kategori || {})) {
+      wrapKat.appendChild(el("span", { class: v > 0 ? "badge anom" : "badge", text: `${k}: ${v}` }));
+    }
+    detKat.appendChild(wrapKat);
+
+    if (d.summary_counts) {
+      const pLama = el("div", { class: "meta" }, [el("strong", { text: "8 Tag Lama: " })]);
+      pLama.appendChild(document.createTextNode(
+        Object.entries(d.summary_counts).map(([k, v]) => `${k}=${v}`).join(" · ")
+      ));
+      detKat.appendChild(pLama);
+    }
+
+    if (d.summary_counts_baru) {
+      const pBaru = el("div", { class: "meta" }, [el("strong", { text: "9 Tag Baru (step4): " })]);
+      pBaru.appendChild(document.createTextNode(
+        Object.entries(d.summary_counts_baru).map(([k, v]) => `${k}=${v}`).join(" · ")
+      ));
+      detKat.appendChild(pBaru);
+    }
+
+    box.appendChild(detKat);
+  };
+
+  const renderPills = (d) => {
+    const box = document.getElementById("filter-pills");
+    bersihkan(box);
+    const semua = ["SEMUA", ...Object.keys(d.summary_kategori || {})];
+    for (const kat of semua) {
+      const aktif = kat === filterKategori;
+      box.appendChild(el("button", {
+        type: "button",
+        class: aktif ? "pill active" : "pill",
+        text: kat === "SEMUA" ? "SEMUA" : `${kat} (${d.summary_kategori[kat]})`,
+        onclick: () => {
+          filterKategori = kat;
+          renderPills(d);
+          renderDaftar(d);
+        },
+      }));
+    }
+  };
+
+  const renderDaftar = (d) => {
+    const box = document.getElementById("daftar");
+    bersihkan(box);
+    const cari = document.getElementById("inp-cari").value.trim().toLowerCase();
+    const anomSaja = document.getElementById("chk-anomali-saja").checked;
+
+    const list = (Array.isArray(d.semua_pelanggan) ? d.semua_pelanggan : []).filter((c) => {
+      const nama = namaPelanggan(c).toLowerCase();
+      if (cari && !nama.includes(cari)) return false;
+      const katList = Array.isArray(c.kategori_kanonis) ? c.kategori_kanonis : [];
+      if (anomSaja && katList.length === 0) return false;
+      if (filterKategori !== "SEMUA" && !katList.includes(filterKategori)) return false;
+      return true;
+    });
+
+    if (!list.length) {
+      box.appendChild(el("div", { class: "card", text: "Tidak ada pelanggan sesuai filter saat ini." }));
+      return;
+    }
+
+    for (const c of list) {
+      const katList = Array.isArray(c.kategori_kanonis) ? c.kategori_kanonis : [];
+      const kepala = el("div", {}, [
+        el("strong", { text: namaPelanggan(c) }),
+        document.createTextNode(" "),
+        el("span", {
+          class: `badge ${katList.length ? "anom" : "ok"}`,
+          text: String(c.status_keseluruhan || (katList.length ? "ANOMALI" : "NORMAL")),
+        }),
+      ]);
+      if (c.config_fallback_default) {
+        kepala.appendChild(el("span", { class: "badge fb", text: "FALLBACK CONFIG DEFAULT" }));
+      }
+      if (!c.nama_pelanggan && c.nama) {
+        kepala.appendChild(el("span", { class: "badge fb", text: "SKEMA LAMA (nama)" }));
+      }
+
+      const barisKat = el("div", { style: "margin-top:6px;" });
+      for (const k of katList) {
+        barisKat.appendChild(el("span", { class: "badge", text: k }));
+      }
+
+      const isi = [kepala, barisKat];
+      if (c.sub_sebab && Object.keys(c.sub_sebab).length) {
+        isi.push(el("div", {
+          class: "meta",
+          text: "Sub-sebab: " + Object.entries(c.sub_sebab).map(([k, arr]) => `${k}=[${(arr || []).join(", ")}]`).join(" · "),
+        }));
+      }
+      if (c.bukti_pendukung && Object.keys(c.bukti_pendukung).length) {
+        isi.push(el("div", {
+          class: "meta",
+          text: "Bukti pendukung (tidak dihitung dobel): " + Object.entries(c.bukti_pendukung).map(([k, arr]) => `${k}=[${(arr || []).join(", ")}]`).join(" · "),
+        }));
+      }
+      if (Array.isArray(c.tags_alias_lama) && c.tags_alias_lama.length) {
+        isi.push(el("div", {
+          class: "meta",
+          text: "Alias tag lama: " + c.tags_alias_lama.join(", "),
+        }));
+      }
+      box.appendChild(el("div", { class: "card" }, isi));
+    }
+  };
+
+  const terapkanData = (d, labelSumber) => {
+    dataAktif = d;
+    envelopeTertahan = null;
+    filterKategori = "SEMUA";
+    document.getElementById("panel-dekripsi").classList.add("hidden");
+    document.getElementById("panel-filter").classList.remove("hidden");
+    document.getElementById("subjudul").textContent = `Sumber: ${labelSumber}`;
+
+    if (d.config_fallback_default) {
+      const daftarFb = Array.isArray(d.pelanggan_fallback_default) ? d.pelanggan_fallback_default.join(", ") : "";
+      tampilPesan(
+        `Peringatan config: sebagian pelanggan memakai nilai default (${daftarFb || "cek field config_fallback_default"}).`,
+        "warn"
+      );
+    } else {
+      tampilPesan("", "info");
+    }
+
+    renderRingkasan(d);
+    renderPills(d);
+    renderDaftar(d);
+  };
+
+  const prosesObjek = (obj, labelSumber) => {
+    if (adalahEnvelopeTerenkripsi(obj)) {
+      envelopeTertahan = { obj, labelSumber };
+      document.getElementById("panel-dekripsi").classList.remove("hidden");
+      document.getElementById("panel-ringkas").classList.add("hidden");
+      document.getElementById("panel-filter").classList.add("hidden");
+      bersihkan(document.getElementById("daftar"));
+      document.getElementById("subjudul").textContent = `Sumber: ${labelSumber} (terenkripsi)`;
+      tampilPesan("File terenkripsi terdeteksi. Masukkan kredensial untuk dekripsi di browser.", "info");
+      return;
+    }
+    terapkanData(obj, labelSumber);
+  };
+
+  const muatUrl = async (url, label) => {
+    try {
+      const resp = await fetch(url, { cache: "no-store" });
+      if (!resp.ok) throw new Error(`HTTP ${resp.status} saat memuat ${url}`);
+      const obj = await resp.json();
+      prosesObjek(obj, label);
+    } catch (err) {
+      document.getElementById("panel-ringkas").classList.add("hidden");
+      document.getElementById("panel-filter").classList.add("hidden");
+      bersihkan(document.getElementById("daftar"));
+      document.getElementById("subjudul").textContent = `Gagal memuat: ${url}`;
+      tampilPesan(
+        `Gagal membaca ${url}: ${err.message}. Untuk uji aman gunakan tombol "Mode Demo (?demo=1)" atau buka file JSON lokal.`,
+        "err"
+      );
+    }
+  };
+
+  document.getElementById("btn-dekripsi").addEventListener("click", async () => {
+    if (!envelopeTertahan) return;
+    const u = document.getElementById("inp-user").value;
+    const p = document.getElementById("inp-pass").value;
+    try {
+      const hasil = await dekripsiEnvelope(envelopeTertahan.obj, u, p);
+      terapkanData(hasil, envelopeTertahan.labelSumber + " (terdekripsi lokal)");
+    } catch (err) {
+      tampilPesan(
+        `Dekripsi gagal: ${err.message}. Periksa kredensial dan pastikan ENVELOPE_CONFIG cocok dengan helper update.py.`,
+        "err"
+      );
+    }
+  });
+
+  document.getElementById("btn-muat-nyata").addEventListener("click", () => {
+    muatUrl("evc_anomaly2.json", "evc_anomaly2.json");
+  });
+  document.getElementById("btn-muat-demo").addEventListener("click", () => {
+    muatUrl("evc_anomaly2.contoh.json", "evc_anomaly2.contoh.json (demo)");
+  });
+  document.getElementById("inp-cari").addEventListener("input", () => {
+    if (dataAktif) renderDaftar(dataAktif);
+  });
+  document.getElementById("chk-anomali-saja").addEventListener("change", () => {
+    if (dataAktif) renderDaftar(dataAktif);
+  });
+  document.getElementById("inp-file-json").addEventListener("change", async (ev) => {
+    const file = ev.target.files && ev.target.files[0];
+    if (!file) return;
+    try {
+      const obj = JSON.parse(await file.text());
+      prosesObjek(obj, `file lokal: ${file.name}`);
+    } catch (err) {
+      tampilPesan(`File JSON lokal tidak valid: ${err.message}`, "err");
+    }
+  });
+  document.getElementById("inp-file-data2").addEventListener("change", async (ev) => {
+    const file = ev.target.files && ev.target.files[0];
+    const box = document.getElementById("note-data2");
+    if (!file) {
+      box.classList.add("hidden");
+      return;
+    }
+    document.getElementById("isi-data2").textContent = await file.text();
+    box.classList.remove("hidden");
+  });
+
+  const params = new URLSearchParams(window.location.search);
+  if (params.get("demo") === "1") {
+    muatUrl("evc_anomaly2.contoh.json", "evc_anomaly2.contoh.json (demo)");
+  } else {
+    muatUrl("evc_anomaly2.json", "evc_anomaly2.json");
+  }
+})();
+</script>
 </body>
 </html>
