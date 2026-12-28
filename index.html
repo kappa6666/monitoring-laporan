@@ -1,553 +1,836 @@
 <!doctype html>
 <html lang="id">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>EVC Anomaly v2 — Mode Pengembang</title>
-  <style>
-    :root {
-      --bg: #f1f5f9;
-      --surface: #ffffff;
-      --ink: #0f172a;
-      --muted: #475569;
-      --line: #cbd5e1;
-      --brand: #1e3a5f;
-      --brand-soft: #e0ecff;
-      --warn-bg: #fee2e2;
-      --warn-ink: #991b1b;
-      --amber-bg: #fef3c7;
-      --amber-ink: #92400e;
-      --ok-bg: #dcfce7;
-      --ok-ink: #166534;
-    }
-    * { box-sizing: border-box; }
-    body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      margin: 0;
-      padding: 20px;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.45;
-    }
-    .wrap { max-width: 1100px; margin: 0 auto; }
-    header {
-      background: var(--brand);
-      color: #fff;
-      padding: 18px 22px;
-      border-radius: 14px;
-      margin-bottom: 16px;
-    }
-    header h1 { margin: 0 0 6px; font-size: 1.25rem; }
-    header p { margin: 0; font-size: 0.9rem; opacity: 0.9; }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 14px 16px;
-      margin-bottom: 12px;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
-    }
-    .banner {
-      border-radius: 10px;
-      padding: 10px 14px;
-      margin-bottom: 12px;
-      font-size: 0.9rem;
-    }
-    .banner.warn { background: var(--amber-bg); color: var(--amber-ink); border: 1px solid #f59e0b; }
-    .banner.err { background: var(--warn-bg); color: var(--warn-ink); border: 1px solid #ef4444; }
-    .banner.info { background: var(--brand-soft); color: var(--brand); border: 1px solid #93c5fd; }
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-    input[type="text"], input[type="password"], input[type="search"] {
-      padding: 7px 10px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      font-size: 0.9rem;
-    }
-    button {
-      padding: 7px 12px;
-      border: 1px solid var(--brand);
-      background: var(--brand);
-      color: #fff;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-    button.ghost {
-      background: #fff;
-      color: var(--brand);
-    }
-    button.pill {
-      background: #fff;
-      color: var(--ink);
-      border-color: var(--line);
-      border-radius: 999px;
-      padding: 4px 11px;
-      font-size: 0.8rem;
-    }
-    button.pill.active {
-      background: var(--brand);
-      color: #fff;
-      border-color: var(--brand);
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 8px;
-    }
-    .stat {
-      background: #f8fafc;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 10px 12px;
-    }
-    .stat .label { font-size: 0.78rem; color: var(--muted); }
-    .stat .val { font-size: 1.25rem; font-weight: 700; }
-    .badge {
-      display: inline-block;
-      border-radius: 999px;
-      padding: 2px 9px;
-      margin: 2px 4px 2px 0;
-      font-size: 0.76rem;
-      font-weight: 600;
-      background: var(--brand-soft);
-      color: var(--brand);
-    }
-    .badge.anom { background: var(--warn-bg); color: var(--warn-ink); }
-    .badge.ok { background: var(--ok-bg); color: var(--ok-ink); }
-    .badge.fb { background: var(--amber-bg); color: var(--amber-ink); }
-    .meta { font-size: 0.82rem; color: var(--muted); margin-top: 6px; }
-    .hidden { display: none; }
-    details summary { cursor: pointer; font-weight: 600; font-size: 0.9rem; }
-    pre {
-      background: #f8fafc;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 10px;
-      overflow-x: auto;
-      font-size: 0.8rem;
-      white-space: pre-wrap;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Dashboard monitoring hasil analisa EVC bot pengembang QC DATA.">
+<title>Monitoring EVC — Bot Pengembang QC DATA</title>
+<style>
+:root{
+  --navy:#0a2540;--navy2:#103a5c;--blue:#0b6bcb;--teal:#0e9f8a;--ink:#17202b;--muted:#667085;
+  --line:#e2e8f0;--bg:#f4f7fa;--card:#fff;--red:#d92d20;--red-bg:#fef3f2;--amber:#b54708;
+  --amber-bg:#fffaeb;--green:#067647;--green-bg:#ecfdf3;--violet:#6941c6;--violet-bg:#f4f3ff;
+  --shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px -12px rgba(16,24,40,.18);--radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,ui-sans-system,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}
+button,input,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid rgba(11,107,203,.35);outline-offset:2px}
+.hidden{display:none!important}
+/* ---------- header ---------- */
+.topbar{background:linear-gradient(120deg,var(--navy) 0%,var(--navy2) 62%,#0d5c63 130%);color:#fff}
+.topbar-inner{max-width:1280px;margin:0 auto;padding:26px 24px 22px;display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;justify-content:space-between}
+.brand{display:flex;gap:16px;align-items:center;min-width:260px}
+.logo{width:52px;height:52px;flex:0 0 52px;border-radius:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);display:grid;place-items:center}
+.logo svg{width:30px;height:30px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9fd8d2;font-weight:700}
+h1{margin:2px 0 4px;font-size:clamp(22px,3.4vw,32px);line-height:1.15;font-weight:800;letter-spacing:-.01em}
+.subtitle{margin:0;color:#c7d7e8;max-width:620px}
+.meta-box{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.meta-chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:9px 14px;min-width:150px}
+.meta-chip .k{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#9fc3e8;font-weight:700}
+.meta-chip .v{display:block;font-weight:700;font-size:15px;margin-top:1px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#32d583;margin-right:7px;vertical-align:1px}
+.dot.stale{background:#fdb022}.dot.old{background:#f97066}
+/* ---------- layout ---------- */
+.wrap{max-width:1280px;margin:0 auto;padding:22px 24px 56px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.section-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 14px}
+.section-title h2{margin:0;font-size:17px;font-weight:800}
+.section-title p{margin:0;color:var(--muted);font-size:13px}
+.alert{border-radius:12px;padding:13px 16px;margin-bottom:18px;border:1px solid;font-weight:600}
+.alert.info{background:#eff8ff;border-color:#b2ddff;color:#175cd3}
+.alert.error{background:var(--red-bg);border-color:#fecdca;color:var(--red)}
+.alert.ok{background:var(--green-bg);border-color:#a6f4c5;color:var(--green)}
+/* ---------- login ---------- */
+.login-shell{max-width:460px;margin:34px auto 0;padding:30px 30px 26px}
+.login-shell h2{margin:0 0 6px;font-size:21px}
+.login-shell p{margin:0 0 20px;color:var(--muted)}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:700;font-size:13px;margin-bottom:6px}
+.field input{width:100%;padding:11px 13px;border:1px solid #cfd8e3;border-radius:10px;background:#fff}
+.field input:focus{border-color:var(--blue);outline:3px solid rgba(11,107,203,.2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:10px;padding:10px 18px;font-weight:700;background:var(--blue);color:#fff;transition:background .15s,transform .05s}
+.btn:hover{background:#0959ab}.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.55;cursor:wait}
+.btn.block{width:100%}
+.btn.ghost{background:#fff;color:var(--navy);border-color:#cfd8e3}
+.btn.ghost:hover{background:#f2f6fb}
+.btn.small{padding:7px 13px;font-size:13.5px;border-radius:9px}
+.login-alt{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.login-alt .btn{flex:1}
+.secure-note{display:flex;gap:9px;margin-top:18px;padding:12px 14px;background:#f8fafc;border:1px solid var(--line);border-radius:10px;color:var(--muted);font-size:13px}
+/* ---------- KPI ---------- */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:18px}
+.kpi{padding:18px 20px;position:relative;overflow:hidden}
+.kpi::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--blue)}
+.kpi.red::before{background:var(--red)}.kpi.green::before{background:var(--teal)}.kpi.amber::before{background:#f79009}
+.kpi .k{font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.kpi .v{font-size:34px;font-weight:800;line-height:1.1;margin:4px 0 2px;letter-spacing:-.02em}
+.kpi .s{color:var(--muted);font-size:13px}
+/* ---------- summary grid ---------- */
+.grid-2{display:grid;grid-template-columns:1.55fr 1fr;gap:16px;margin-bottom:18px}
+.panel{padding:20px}
+.cat-row{display:grid;grid-template-columns:150px 1fr 44px;gap:12px;align-items:center;padding:7px 8px;border-radius:9px;border:0;background:none;width:100%;text-align:left}
+.cat-row:hover{background:#f2f6fb}.cat-row.active{background:#eff8ff;box-shadow:inset 0 0 0 1px #b2ddff}
+.cat-name{font-weight:700;font-size:13.5px}
+.cat-name small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+.bar{height:10px;border-radius:99px;background:#edf2f7;overflow:hidden}
+.bar>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--teal))}
+.bar>i.hot{background:linear-gradient(90deg,#f04438,#f79009)}
+.cat-count{font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.donut-wrap{display:flex;align-items:center;gap:20px}
+.donut{flex:0 0 132px}
+.legend{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.legend li{display:flex;align-items:center;gap:9px;font-weight:600}
+.legend .sw{width:12px;height:12px;border-radius:3px;flex:0 0 12px}
+.legend .n{margin-left:auto;font-weight:800;font-variant-numeric:tabular-nums}
+.legacy{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);color:var(--muted);font-size:13px}
+.legacy b{color:var(--ink)}
+/* ---------- toolbar ---------- */
+.toolbar{padding:16px 18px;margin-bottom:16px}
+.toolbar-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.search{flex:1 1 260px;position:relative}
+.search input{width:100%;padding:11px 14px 11px 40px;border:1px solid #cfd8e3;border-radius:10px}
+.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--muted)}
+.segmented{display:inline-flex;background:#edf2f7;border-radius:10px;padding:3px}
+.segmented button{border:0;background:transparent;padding:7px 15px;border-radius:8px;font-weight:700;color:var(--muted)}
+.segmented button.active{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(16,24,40,.16)}
+select.sort{padding:10px 12px;border:1px solid #cfd8e3;border-radius:10px;background:#fff;font-weight:600}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pill{border:1px solid #cfd8e3;background:#fff;border-radius:99px;padding:6px 13px;font-weight:700;font-size:13px;color:var(--navy)}
+.pill:hover{border-color:var(--blue);color:var(--blue)}
+.pill.active{background:var(--navy);border-color:var(--navy);color:#fff}
+.pill .c{opacity:.65;font-weight:600;margin-left:5px}
+/* ---------- table ---------- */
+.table-card{overflow:hidden}
+.table-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--line)}
+.table-head h2{margin:0;font-size:17px}
+.count-note{color:var(--muted);font-size:13.5px}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:860px}
+thead th{text-align:left;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);padding:11px 16px;background:#f8fafc;border-bottom:1px solid var(--line);white-space:nowrap}
+tbody td{padding:13px 16px;border-bottom:1px solid #eef2f6;vertical-align:top}
+tbody tr{cursor:pointer;transition:background .1s}
+tbody tr:hover{background:#f6faff}
+tbody tr.anomali{box-shadow:inset 3px 0 0 var(--red)}
+.cust-name{font-weight:750}
+.cust-sub{color:var(--muted);font-size:12.5px;margin-top:1px}
+.badge{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:3px 11px;font-size:12px;font-weight:800;letter-spacing:.03em;white-space:nowrap}
+.badge.normal{background:var(--green-bg);color:var(--green)}
+.badge.anomali{background:var(--red-bg);color:var(--red)}
+.badge.sev-tinggi{background:var(--red);color:#fff}
+.badge.sev-sedang{background:var(--amber-bg);color:var(--amber)}
+.badge.sev-ringan{background:var(--violet-bg);color:var(--violet)}
+.chips{display:flex;flex-wrap:wrap;gap:5px;max-width:300px}
+.chip{font-size:11.5px;font-weight:700;background:#eff4fb;color:var(--navy2);border:1px solid #d7e5f5;border-radius:7px;padding:2px 8px;white-space:nowrap}
+.summary-cell{color:#344054;font-size:13.5px;max-width:340px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.num small{display:block;color:var(--muted);font-size:12px}
+.bat-low{color:var(--red);font-weight:800}
+.empty{padding:52px 24px;text-align:center;color:var(--muted)}
+.empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+.pager{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px 20px}
+.pager .info{color:var(--muted);font-size:13.5px}
+.pager .nav{display:flex;gap:8px;align-items:center}
+.page-num{font-weight:700;min-width:86px;text-align:center}
+/* ---------- drawer ---------- */
+.overlay{position:fixed;inset:0;background:rgba(10,37,64,.48);backdrop-filter:blur(2px);z-index:40}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(560px,100vw);background:#fff;z-index:41;box-shadow:-16px 0 40px rgba(10,37,64,.25);overflow-y:auto;animation:slide .22s ease}
+@keyframes slide{from{transform:translateX(40px);opacity:.4}to{transform:none;opacity:1}}
+.drawer-head{position:sticky;top:0;background:linear-gradient(120deg,var(--navy),var(--navy2));color:#fff;padding:20px 24px;z-index:2}
+.drawer-head h3{margin:0 34px 3px 0;font-size:20px;line-height:1.25}
+.drawer-head .sub{color:#bcd2e8;font-size:13.5px}
+.close-x{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font-size:18px;line-height:1}
+.drawer-body{padding:20px 24px 34px}
+.detail-sec{margin-bottom:22px}
+.detail-sec h4{margin:0 0 10px;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kv .item{background:#f8fafc;border:1px solid var(--line);border-radius:11px;padding:11px 13px}
+.kv .k{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.kv .v{font-weight:750;margin-top:2px;word-break:break-word}
+.kv .v.bad{color:var(--red)}.kv .v.good{color:var(--green)}
+.finding{border:1px solid #fecdca;background:var(--red-bg);border-radius:11px;padding:12px 14px;margin-bottom:9px}
+.finding b{color:var(--red)}
+.finding p{margin:3px 0 0;color:#7a271a;font-size:13.5px}
+.ok-box{border:1px solid #a6f4c5;background:var(--green-bg);color:var(--green);border-radius:11px;padding:12px 14px;font-weight:700}
+.timeline{display:flex;gap:3px;align-items:flex-end;height:64px;padding:10px;background:#f8fafc;border:1px solid var(--line);border-radius:11px}
+.tl-slot{flex:1;min-width:4px;border-radius:3px 3px 0 0;background:#32d583}
+.tl-slot.lubang{background:var(--red)}.tl-slot.belum{background:#fdb022}.tl-slot.cf{background:var(--violet)}.tl-slot.reset{background:#f04438}
+.tl-legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px;color:var(--muted);font-size:12.5px}
+.tl-legend .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.mini-table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:0}
+.mini-table th,.mini-table td{padding:6px 8px;border-bottom:1px solid #eef2f6;text-align:right;font-variant-numeric:tabular-nums}
+.mini-table th:first-child,.mini-table td:first-child{text-align:left}
+.mini-table th{background:#f8fafc;color:var(--muted);text-transform:uppercase;font-size:10.5px;letter-spacing:.07em}
+footer{max-width:1280px;margin:0 auto;padding:0 24px 34px;color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+@media(max-width:980px){.kpis{grid-template-columns:repeat(2,1fr)}.grid-2{grid-template-columns:1fr}}
+@media(max-width:640px){
+  .wrap{padding:16px 14px 44px}.topbar-inner{padding:20px 16px}.meta-box{justify-content:flex-start}
+  .kpis{grid-template-columns:1fr 1fr;gap:10px}.kpi{padding:14px}.kpi .v{font-size:27px}
+  .cat-row{grid-template-columns:118px 1fr 36px}.kv{grid-template-columns:1fr}
+  .login-shell{padding:24px 20px}.donut-wrap{flex-direction:column;align-items:flex-start}
+}
+@media print{.toolbar,.pager,.login-shell,.overlay,.drawer{display:none!important}body{background:#fff}.card{box-shadow:none}}
+</style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <h1>EVC Anomaly v2 — Mode Pengembang</h1>
-    <p id="subjudul">Memuat sumber data...</p>
-  </header>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#7ee8d8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg>
+      </div>
+      <div>
+        <div class="eyebrow">QC DATA · AMR / EVC Telemetry</div>
+        <h1>Monitoring EVC — Bot Pengembang</h1>
+        <p class="subtitle">Hasil analisa otomatis hourly &amp; daily: kelengkapan data, tekanan, alarm alat, baterai, dan parameter gas seluruh pelanggan.</p>
+      </div>
+    </div>
+    <div class="meta-box" id="meta-box">
+      <div class="meta-chip"><span class="k">Status data</span><span class="v" id="meta-status">Memuat…</span></div>
+      <div class="meta-chip"><span class="k">Terakhir diperbarui</span><span class="v" id="meta-updated">—</span></div>
+      <div class="meta-chip"><span class="k">Periode analisa</span><span class="v" id="meta-periode">—</span></div>
+    </div>
+  </div>
+</header>
 
-  <div id="pesan"></div>
+<main class="wrap">
+  <div id="alert" class="alert info" role="status">Memuat data analisa…</div>
 
-  <section id="panel-dekripsi" class="card hidden">
-    <h2 style="margin:0 0 8px;font-size:1rem;">Data Terenkripsi — Dekripsi di Browser</h2>
-    <p style="margin:0 0 10px;font-size:0.86rem;color:#475569;">
-      Kredensial hanya dipakai di memori browser (WebCrypto AES-256-GCM + PBKDF2) dan tidak disimpan.
-    </p>
-    <div class="controls">
-      <input id="inp-user" type="text" placeholder="DASH_USER">
-      <input id="inp-pass" type="password" placeholder="DASH_PASS">
-      <button id="btn-dekripsi" type="button">Dekripsi</button>
+  <!-- Panel dekripsi -->
+  <section id="login" class="card login-shell hidden" aria-labelledby="login-title">
+    <h2 id="login-title">Data terenkripsi</h2>
+    <p>Hasil analisa dilindungi enkripsi AES-256-GCM. Masukkan kredensial dashboard untuk membuka data — dekripsi dilakukan sepenuhnya di browser ini, kredensial tidak dikirim ke mana pun.</p>
+    <form id="login-form">
+      <div class="field">
+        <label for="inp-user">Username</label>
+        <input id="inp-user" type="text" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label for="inp-pass">Password</label>
+        <input id="inp-pass" type="password" autocomplete="current-password" required>
+      </div>
+      <button class="btn block" id="btn-decrypt" type="submit">Buka dashboard</button>
+    </form>
+    <div class="login-alt">
+      <button class="btn ghost" id="btn-demo" type="button">Lihat mode demo</button>
+      <button class="btn ghost" id="btn-file" type="button">Buka file JSON lokal</button>
+      <input id="inp-file" type="file" accept=".json,application/json" class="hidden">
+    </div>
+    <div class="secure-note">
+      <span aria-hidden="true">🔒</span>
+      <span>File <b>evc_anomaly2.json</b> di GitHub hanya berisi ciphertext. Tanpa username &amp; password yang benar, isinya tidak dapat dibaca.</span>
     </div>
   </section>
 
-  <section class="card">
-    <div class="controls">
-      <button id="btn-muat-nyata" class="ghost" type="button">Muat evc_anomaly2.json</button>
-      <button id="btn-muat-demo" class="ghost" type="button">Mode Demo (?demo=1)</button>
-      <label style="font-size:0.84rem;color:#475569;">
-        Buka JSON lokal:
-        <input id="inp-file-json" type="file" accept=".json,.txt">
-      </label>
-      <label style="font-size:0.84rem;color:#475569;">
-        Bandingkan data2.txt (opsional):
-        <input id="inp-file-data2" type="file" accept=".txt">
-      </label>
-    </div>
-    <div id="note-data2" class="hidden">
-      <p style="margin:0 0 6px;font-size:0.82rem;color:#475569;">
-        Catatan cakupan: <code>data2.txt</code> hourly biasanya hanya mencatat jam kosong pertama,
-        sedangkan kategori <code>KELENGKAPAN</code> menghitung seluruh jam kosong/lubang.
-      </p>
-      <pre id="isi-data2"></pre>
-    </div>
-  </section>
+  <!-- Dashboard -->
+  <div id="dashboard" class="hidden">
+    <section class="kpis" aria-label="Ringkasan utama">
+      <div class="card kpi"><div class="k">Total pelanggan</div><div class="v" id="kpi-total">—</div><div class="s">pelanggan terpantau AMR/EVC</div></div>
+      <div class="card kpi green"><div class="k">Normal</div><div class="v" id="kpi-normal">—</div><div class="s" id="kpi-normal-s">tanpa temuan analisa</div></div>
+      <div class="card kpi red"><div class="k">Anomali</div><div class="v" id="kpi-anomali">—</div><div class="s" id="kpi-anomali-s">perlu ditindaklanjuti</div></div>
+      <div class="card kpi amber"><div class="k">Kategori terbanyak</div><div class="v" id="kpi-top" style="font-size:24px;padding-top:7px">—</div><div class="s" id="kpi-top-s">—</div></div>
+    </section>
 
-  <section id="panel-ringkas" class="card hidden"></section>
+    <section class="grid-2">
+      <div class="card panel">
+        <div class="section-title"><h2>Anomali per kategori</h2><p>Klik kategori untuk memfilter daftar</p></div>
+        <div id="cat-bars"></div>
+        <div class="legacy" id="legacy-tags"></div>
+      </div>
+      <div class="card panel">
+        <div class="section-title"><h2>Komposisi status</h2></div>
+        <div class="donut-wrap">
+          <div class="donut" id="donut" role="img" aria-label="Diagram komposisi pelanggan normal dan anomali"></div>
+          <ul class="legend" id="donut-legend"></ul>
+        </div>
+        <div class="legacy" id="severity-note"></div>
+      </div>
+    </section>
 
-  <section id="panel-filter" class="card hidden">
-    <div class="controls">
-      <input id="inp-cari" type="search" placeholder="Cari nama pelanggan..." style="min-width:220px;">
-      <label style="font-size:0.85rem;">
-        <input id="chk-anomali-saja" type="checkbox"> Anomali saja
-      </label>
-    </div>
-    <div id="filter-pills" class="controls"></div>
-  </section>
+    <section class="card toolbar" aria-label="Pencarian dan filter">
+      <div class="toolbar-row">
+        <div class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="inp-search" type="search" placeholder="Cari nama pelanggan, kode, atau tipe EVC…" aria-label="Cari pelanggan">
+        </div>
+        <div class="segmented" role="group" aria-label="Filter status">
+          <button type="button" data-status="SEMUA" class="active">Semua</button>
+          <button type="button" data-status="ANOMALI">Anomali</button>
+          <button type="button" data-status="NORMAL">Normal</button>
+        </div>
+        <select class="sort" id="sel-sort" aria-label="Urutkan">
+          <option value="anomali">Urut: temuan terbanyak</option>
+          <option value="nama">Urut: nama A–Z</option>
+          <option value="baterai">Urut: baterai terendah</option>
+          <option value="tekanan">Urut: tekanan minimum</option>
+        </select>
+        <button class="btn ghost small" id="btn-csv" type="button">⬇ Export CSV</button>
+        <button class="btn ghost small" id="btn-reload" type="button">↻ Muat ulang</button>
+      </div>
+      <div class="pills" id="cat-pills" role="group" aria-label="Filter kategori"></div>
+    </section>
 
-  <section id="daftar"></section>
-</div>
+    <section class="card table-card">
+      <div class="table-head">
+        <h2>Daftar pelanggan</h2>
+        <span class="count-note" id="count-note"></span>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr>
+            <th>Pelanggan</th><th>Status</th><th>Kategori temuan</th><th>Ringkasan</th>
+            <th>Baterai</th><th>Tekanan (bar)</th><th>Data / CF</th>
+          </tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+        <div class="empty hidden" id="empty"><b>Tidak ada pelanggan yang cocok</b>Coba longgarkan kata kunci atau filter kategori.</div>
+      </div>
+      <div class="pager">
+        <span class="info" id="pager-info"></span>
+        <div class="nav">
+          <button class="btn ghost small" id="btn-prev" type="button">← Sebelumnya</button>
+          <span class="page-num" id="page-num"></span>
+          <button class="btn ghost small" id="btn-next" type="button">Berikutnya →</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <span>Bot pengembang QC DATA — download hourly/daily tiap jam xx.05, analisa Python, enkripsi AES-256-GCM, publikasi GitHub.</span>
+  <span id="footer-versi"></span>
+</footer>
+
+<div id="drawer-root"></div>
 
 <script>
-(() => {
-  "use strict";
+"use strict";
+/* ============================================================
+   Dashboard Monitoring EVC — bot pengembang
+   Data: evc_anomaly2.json (envelope AES-256-GCM {v,alg,iter,salt,iv,ct}
+   atau JSON plain untuk demo/lokal). Semua data dirender via
+   textContent/createElement — tanpa menyisipkan HTML dari data.
+   ============================================================ */
+const DATA_URL = "evc_anomaly2.json";
+const PAGE_SIZE = 25;
 
-  // Field envelope disesuaikan 28 Des 2026 dengan encrypt_aes_gcm di update_dev.py:
-  // {"v":1,"alg":"AES-256-GCM","iter":100000,"salt":...,"iv":...,"ct":...}
-  const ENVELOPE_CONFIG = {
-    iterations: 100000,
-    hash: "SHA-256",
-    fieldSalt: "salt",
-    fieldIv: "iv",
-    fieldCipher: "ct",
-    // "user:pass" atau "pass" — pastikan cocok persis dengan helper update.py
-    formatPassphrase: (user, pass) => `${user}:${pass}`,
+const KATEGORI = {
+  KELENGKAPAN:{label:"Kelengkapan data",desc:"data lubang / belum lengkap",hot:true},
+  TEKANAN:{label:"Tekanan / IMB",desc:"indikasi meter bermasalah",hot:true},
+  ALARM_ALAT:{label:"Alarm alat",desc:"alarm aktif pada EVC",hot:true},
+  BATERAI:{label:"Baterai",desc:"baterai / voltase rendah"},
+  CF:{label:"Correction factor",desc:"CF nol / tidak lengkap"},
+  KEJADIAN_ALAT:{label:"Kejadian alat",desc:"resetting / ganti EVC"},
+  GAS_PARAM:{label:"Parameter gas",desc:"konfigurasi menyimpang standar"},
+  BOUNCING:{label:"Bouncing",desc:"flow melonjak tidak wajar"},
+  SUHU:{label:"Suhu",desc:"suhu di luar batas"},
+  SWITCH:{label:"Switch terbuka",desc:"metrological/service switch"},
+  SPARE:{label:"Spare volume",desc:"volume spare terisi"},
+  KONSISTENSI:{label:"Konsistensi fisik",desc:"volume tidak konsisten"}
+};
+const TAG_LAMA = {IMB:"IMB",DATA_LUBANG:"Data lubang",BELUM_LENGKAP:"Belum lengkap",CF_NOL:"CF nol",
+  RESET_EVC:"Resetting",CROSS_EVC:"Cross EVC",GAS_PARAM:"Param gas",ALARM_EVC:"Alarm EVC"};
+
+const DEMO = {
+  updated_at:"(mode demo)", total_pelanggan:3, total_anomali:2, mode_dev:true, versi:"demo",
+  summary_counts:{IMB:0,DATA_LUBANG:1,BELUM_LENGKAP:0,CF_NOL:1,RESET_EVC:0,CROSS_EVC:0,GAS_PARAM:0,ALARM_EVC:1},
+  summary_kategori:{KELENGKAPAN:1,CF:1,ALARM_ALAT:1,BOUNCING:1,SWITCH:1},
+  semua_pelanggan:[
+    {nama_pelanggan:"Pelanggan A",kode_pelanggan:"—",tipe_evc:"miniElcor",status_keseluruhan:"ANOMALI",
+     kategori_kanonis:["CF","KELENGKAPAN"],sub_sebab:{CF:["CF_NOL"],KELENGKAPAN:["DATA_LUBANG"]},
+     tags:["DATA_LUBANG","CF_NOL"],ringkasan_anomali:"Data Lubang | CF Lubang",status_data:"Data Lubang",
+     status_cf:"CF Lubang",status_reset:"Ok",status_cross:"Aman",gas_config_status:"OK",alarm_status:"OK",
+     baterai_pct:86,baterai_volt:3.62,p_in_use:2.0,min_p_biasa:2.41,max_p:2.88,imb_real:0,rekomendasi_p:"OK",timeline:[]},
+    {nama_pelanggan:"Pelanggan B",kode_pelanggan:"—",tipe_evc:"Elcor Plus",status_keseluruhan:"ANOMALI",
+     kategori_kanonis:["ALARM_ALAT","BOUNCING","SWITCH"],
+     sub_sebab:{ALARM_ALAT:["ALARM_EVC"],BOUNCING:["subflag:overflow"],SWITCH:["subflag:switch"]},
+     tags:["ALARM_EVC"],ringkasan_anomali:"Alarm: Overflow (Limit Q Max); EVC Alarm Active",status_data:"Lengkap",
+     status_cf:"Aman",status_reset:"Ok",status_cross:"Aman",gas_config_status:"OK",
+     alarm_status:"Overflow (Limit Q Max); EVC Alarm Active",baterai_pct:18,baterai_volt:3.31,
+     p_in_use:4.0,min_p_biasa:4.52,max_p:5.1,imb_real:0,rekomendasi_p:"OK",timeline:[]},
+    {nama_pelanggan:"Pelanggan C",kode_pelanggan:"—",tipe_evc:"miniElcor",status_keseluruhan:"NORMAL",
+     kategori_kanonis:[],sub_sebab:{},tags:[],ringkasan_anomali:"Normal",status_data:"Lengkap",status_cf:"Aman",
+     status_reset:"Ok",status_cross:"Aman",gas_config_status:"OK",alarm_status:"OK",baterai_pct:94,
+     baterai_volt:3.68,p_in_use:1.5,min_p_biasa:1.92,max_p:2.2,imb_real:0,rekomendasi_p:"OK",timeline:[]}
+  ]
+};
+
+/* ---------- helper DOM aman ---------- */
+function el(tag, cls, text){
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text !== undefined && text !== null) n.textContent = String(text);
+  return n;
+}
+const $ = id => document.getElementById(id);
+function fmtNum(v, digits){
+  if (v === null || v === undefined || v === "" || Number.isNaN(Number(v))) return "—";
+  return Number(v).toLocaleString("id-ID",{minimumFractionDigits:digits||0,maximumFractionDigits:digits||0});
+}
+function setAlert(kind, msg){
+  const a = $("alert"); a.className = "alert " + kind; a.textContent = msg;
+  a.classList.toggle("hidden", !msg);
+}
+
+/* ---------- state ---------- */
+let DATA = null, CUSTOMERS = [], envelope = null;
+let filter = {q:"", status:"SEMUA", kategori:"SEMUA", sort:"anomali", page:1};
+
+function normCustomer(c){
+  return {
+    nama: c.nama_pelanggan || c.nama || "(tanpa nama)",
+    kode: c.kode_pelanggan || "", tipe: c.tipe_evc || "",
+    status: (c.status_keseluruhan || ((c.tags||[]).length ? "ANOMALI" : "NORMAL")).toUpperCase(),
+    kategori: c.kategori_kanonis || [], sub: c.sub_sebab || {}, tags: c.tags || [],
+    ringkasan: c.ringkasan_anomali || (c.tags||[]).join(", ") || "Normal",
+    statusData: c.status_data || "—", statusCf: c.status_cf || "—",
+    statusReset: c.status_reset || "—", statusCross: c.status_cross || "—",
+    gas: c.gas_config_status || "—", alarm: c.alarm_status || "—",
+    batPct: c.baterai_pct, batVolt: c.baterai_volt,
+    pInUse: c.p_in_use, modeP: c.mode_deteksi_p || "", minP: c.min_p_biasa, minPMin: c.min_p_min,
+    maxP: c.max_p, imb: c.imb_real, imbDetail: c.imb_detail || [], rekomP: c.rekomendasi_p || "—",
+    timeline: c.timeline || []
   };
+}
+function severity(c){
+  if (c.status !== "ANOMALI") return null;
+  const n = Math.max(c.kategori.length, c.tags.length);
+  return n >= 3 ? "tinggi" : n === 2 ? "sedang" : "ringan";
+}
 
-  let dataAktif = null;
-  let envelopeTertahan = null;
-  let filterKategori = "SEMUA";
+/* ---------- dekripsi ---------- */
+function b64ToBytes(s){
+  const bin = atob(s), out = new Uint8Array(bin.length);
+  for (let i=0;i<bin.length;i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+function isEnvelope(o){
+  return o && typeof o === "object" && typeof o.ct === "string" && typeof o.salt === "string" && typeof o.iv === "string";
+}
+async function decryptEnvelope(env, user, pass){
+  const enc = new TextEncoder();
+  const baseKey = await crypto.subtle.importKey("raw", enc.encode(user + ":" + pass), "PBKDF2", false, ["deriveKey"]);
+  const key = await crypto.subtle.deriveKey(
+    {name:"PBKDF2", salt:b64ToBytes(env.salt), iterations:Number(env.iter || 100000), hash:"SHA-256"},
+    baseKey, {name:"AES-GCM", length:256}, false, ["decrypt"]);
+  const plain = await crypto.subtle.decrypt({name:"AES-GCM", iv:b64ToBytes(env.iv)}, key, b64ToBytes(env.ct));
+  return JSON.parse(new TextDecoder().decode(plain));
+}
 
-  const el = (tag, attrs = {}, children = []) => {
-    const node = document.createElement(tag);
-    for (const [k, v] of Object.entries(attrs)) {
-      if (k === "class") node.className = v;
-      else if (k === "text") node.textContent = v;
-      else if (k.startsWith("on") && typeof v === "function") node.addEventListener(k.slice(2), v);
-      else node.setAttribute(k, v);
-    }
-    for (const c of children) {
-      if (typeof c === "string") node.appendChild(document.createTextNode(c));
-      else if (c) node.appendChild(c);
-    }
-    return node;
-  };
-
-  const bersihkan = (node) => { while (node.firstChild) node.removeChild(node.firstChild); };
-
-  const tampilPesan = (teks, tipe = "info") => {
-    const box = document.getElementById("pesan");
-    bersihkan(box);
-    if (!teks) return;
-    box.appendChild(el("div", { class: `banner ${tipe}`, text: teks }));
-  };
-
-  const base64KeBytes = (b64) => {
-    const bin = atob(b64);
-    const bytes = new Uint8Array(bin.length);
-    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-    return bytes;
-  };
-
-  const adalahEnvelopeTerenkripsi = (obj) => {
-    if (!obj || typeof obj !== "object") return false;
-    return (
-      !Array.isArray(obj.semua_pelanggan) &&
-      typeof obj[ENVELOPE_CONFIG.fieldIv] === "string" &&
-      typeof obj[ENVELOPE_CONFIG.fieldCipher] === "string" &&
-      typeof obj[ENVELOPE_CONFIG.fieldSalt] === "string"
-    );
-  };
-
-  const dekripsiEnvelope = async (env, user, pass) => {
-    if (!window.crypto || !window.crypto.subtle) {
-      throw new Error("WebCrypto tidak tersedia (buka lewat HTTPS atau http://localhost).");
-    }
-    const enc = new TextEncoder();
-    const passphrase = ENVELOPE_CONFIG.formatPassphrase(user, pass);
-    const keyMat = await crypto.subtle.importKey(
-      "raw",
-      enc.encode(passphrase),
-      "PBKDF2",
-      false,
-      ["deriveKey"]
-    );
-    const salt = base64KeBytes(env[ENVELOPE_CONFIG.fieldSalt]);
-    const iv = base64KeBytes(env[ENVELOPE_CONFIG.fieldIv]);
-    const cipher = base64KeBytes(env[ENVELOPE_CONFIG.fieldCipher]);
-    const key = await crypto.subtle.deriveKey(
-      {
-        name: "PBKDF2",
-        salt,
-        iterations: Number(env.iter || env.iterations || ENVELOPE_CONFIG.iterations),
-        hash: ENVELOPE_CONFIG.hash,
-      },
-      keyMat,
-      { name: "AES-GCM", length: 256 },
-      false,
-      ["decrypt"]
-    );
-    const plainBuf = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, key, cipher);
-    return JSON.parse(new TextDecoder().decode(plainBuf));
-  };
-
-  const namaPelanggan = (rec) => {
-    if (rec && typeof rec.nama_pelanggan === "string" && rec.nama_pelanggan.trim()) {
-      return rec.nama_pelanggan;
-    }
-    if (rec && typeof rec.nama === "string" && rec.nama.trim()) {
-      return rec.nama;
-    }
-    return "(tanpa nama)";
-  };
-
-  const renderRingkasan = (d) => {
-    const box = document.getElementById("panel-ringkas");
-    bersihkan(box);
-    box.classList.remove("hidden");
-
-    const daftarAll = Array.isArray(d.semua_pelanggan) ? d.semua_pelanggan : [];
-    const totalAnom = typeof d.total_anomali === "number"
-      ? d.total_anomali
-      : (Array.isArray(d.anomali) ? d.anomali.length : daftarAll.filter((x) => x.status_keseluruhan === "ANOMALI").length);
-
-    box.appendChild(el("div", { class: "grid" }, [
-      el("div", { class: "stat" }, [
-        el("div", { class: "label", text: "Total Pelanggan" }),
-        el("div", { class: "val", text: String(d.total_pelanggan ?? daftarAll.length) }),
-      ]),
-      el("div", { class: "stat" }, [
-        el("div", { class: "label", text: "Anomali" }),
-        el("div", { class: "val", text: String(totalAnom) }),
-      ]),
-      el("div", { class: "stat" }, [
-        el("div", { class: "label", text: "Versi Skema" }),
-        el("div", { class: "val", style: "font-size:0.95rem;", text: String(d.versi || "-") }),
-      ]),
-      el("div", { class: "stat" }, [
-        el("div", { class: "label", text: "Updated At" }),
-        el("div", { class: "val", style: "font-size:0.9rem;", text: String(d.updated_at || "-") }),
-      ]),
-    ]));
-
-    const detKat = el("details", { style: "margin-top:10px;", open: "open" }, [
-      el("summary", { text: "Ringkasan 12 Kategori Kanonis & Perbandingan Tag" }),
-    ]);
-
-    const wrapKat = el("div", { style: "margin-top:6px;" });
-    for (const [k, v] of Object.entries(d.summary_kategori || {})) {
-      wrapKat.appendChild(el("span", { class: v > 0 ? "badge anom" : "badge", text: `${k}: ${v}` }));
-    }
-    detKat.appendChild(wrapKat);
-
-    if (d.summary_counts) {
-      const pLama = el("div", { class: "meta" }, [el("strong", { text: "8 Tag Lama: " })]);
-      pLama.appendChild(document.createTextNode(
-        Object.entries(d.summary_counts).map(([k, v]) => `${k}=${v}`).join(" · ")
-      ));
-      detKat.appendChild(pLama);
-    }
-
-    if (d.summary_counts_baru) {
-      const pBaru = el("div", { class: "meta" }, [el("strong", { text: "9 Tag Baru (step4): " })]);
-      pBaru.appendChild(document.createTextNode(
-        Object.entries(d.summary_counts_baru).map(([k, v]) => `${k}=${v}`).join(" · ")
-      ));
-      detKat.appendChild(pBaru);
-    }
-
-    box.appendChild(detKat);
-  };
-
-  const renderPills = (d) => {
-    const box = document.getElementById("filter-pills");
-    bersihkan(box);
-    const semua = ["SEMUA", ...Object.keys(d.summary_kategori || {})];
-    for (const kat of semua) {
-      const aktif = kat === filterKategori;
-      box.appendChild(el("button", {
-        type: "button",
-        class: aktif ? "pill active" : "pill",
-        text: kat === "SEMUA" ? "SEMUA" : `${kat} (${d.summary_kategori[kat]})`,
-        onclick: () => {
-          filterKategori = kat;
-          renderPills(d);
-          renderDaftar(d);
-        },
-      }));
-    }
-  };
-
-  const renderDaftar = (d) => {
-    const box = document.getElementById("daftar");
-    bersihkan(box);
-    const cari = document.getElementById("inp-cari").value.trim().toLowerCase();
-    const anomSaja = document.getElementById("chk-anomali-saja").checked;
-
-    const list = (Array.isArray(d.semua_pelanggan) ? d.semua_pelanggan : []).filter((c) => {
-      const nama = namaPelanggan(c).toLowerCase();
-      if (cari && !nama.includes(cari)) return false;
-      const katList = Array.isArray(c.kategori_kanonis) ? c.kategori_kanonis : [];
-      if (anomSaja && katList.length === 0) return false;
-      if (filterKategori !== "SEMUA" && !katList.includes(filterKategori)) return false;
-      return true;
-    });
-
-    if (!list.length) {
-      box.appendChild(el("div", { class: "card", text: "Tidak ada pelanggan sesuai filter saat ini." }));
-      return;
-    }
-
-    for (const c of list) {
-      const katList = Array.isArray(c.kategori_kanonis) ? c.kategori_kanonis : [];
-      const kepala = el("div", {}, [
-        el("strong", { text: namaPelanggan(c) }),
-        document.createTextNode(" "),
-        el("span", {
-          class: `badge ${katList.length ? "anom" : "ok"}`,
-          text: String(c.status_keseluruhan || (katList.length ? "ANOMALI" : "NORMAL")),
-        }),
-      ]);
-      if (c.config_fallback_default) {
-        kepala.appendChild(el("span", { class: "badge fb", text: "FALLBACK CONFIG DEFAULT" }));
-      }
-      if (!c.nama_pelanggan && c.nama) {
-        kepala.appendChild(el("span", { class: "badge fb", text: "SKEMA LAMA (nama)" }));
-      }
-
-      const barisKat = el("div", { style: "margin-top:6px;" });
-      for (const k of katList) {
-        barisKat.appendChild(el("span", { class: "badge", text: k }));
-      }
-
-      const isi = [kepala, barisKat];
-      if (c.sub_sebab && Object.keys(c.sub_sebab).length) {
-        isi.push(el("div", {
-          class: "meta",
-          text: "Sub-sebab: " + Object.entries(c.sub_sebab).map(([k, arr]) => `${k}=[${(arr || []).join(", ")}]`).join(" · "),
-        }));
-      }
-      if (c.bukti_pendukung && Object.keys(c.bukti_pendukung).length) {
-        isi.push(el("div", {
-          class: "meta",
-          text: "Bukti pendukung (tidak dihitung dobel): " + Object.entries(c.bukti_pendukung).map(([k, arr]) => `${k}=[${(arr || []).join(", ")}]`).join(" · "),
-        }));
-      }
-      if (Array.isArray(c.tags_alias_lama) && c.tags_alias_lama.length) {
-        isi.push(el("div", {
-          class: "meta",
-          text: "Alias tag lama: " + c.tags_alias_lama.join(", "),
-        }));
-      }
-      box.appendChild(el("div", { class: "card" }, isi));
-    }
-  };
-
-  const terapkanData = (d, labelSumber) => {
-    dataAktif = d;
-    envelopeTertahan = null;
-    filterKategori = "SEMUA";
-    document.getElementById("panel-dekripsi").classList.add("hidden");
-    document.getElementById("panel-filter").classList.remove("hidden");
-    document.getElementById("subjudul").textContent = `Sumber: ${labelSumber}`;
-
-    if (d.config_fallback_default) {
-      const daftarFb = Array.isArray(d.pelanggan_fallback_default) ? d.pelanggan_fallback_default.join(", ") : "";
-      tampilPesan(
-        `Peringatan config: sebagian pelanggan memakai nilai default (${daftarFb || "cek field config_fallback_default"}).`,
-        "warn"
-      );
+/* ---------- muat data ---------- */
+async function loadRemote(){
+  setAlert("info","Memuat data analisa terbaru…");
+  try{
+    const resp = await fetch(DATA_URL + "?t=" + Date.now(), {cache:"no-store"});
+    if (!resp.ok) throw new Error("HTTP " + resp.status);
+    const obj = await resp.json();
+    if (isEnvelope(obj)){
+      envelope = obj;
+      $("login").classList.remove("hidden");
+      $("dashboard").classList.add("hidden");
+      $("meta-status").textContent = "Terenkripsi";
+      setAlert("info","Data terenkripsi terdeteksi. Masukkan kredensial untuk membuka dashboard.");
     } else {
-      tampilPesan("", "info");
+      applyData(obj, "Data analisa berhasil dimuat.");
     }
-
-    renderRingkasan(d);
-    renderPills(d);
-    renderDaftar(d);
-  };
-
-  const prosesObjek = (obj, labelSumber) => {
-    if (adalahEnvelopeTerenkripsi(obj)) {
-      envelopeTertahan = { obj, labelSumber };
-      document.getElementById("panel-dekripsi").classList.remove("hidden");
-      document.getElementById("panel-ringkas").classList.add("hidden");
-      document.getElementById("panel-filter").classList.add("hidden");
-      bersihkan(document.getElementById("daftar"));
-      document.getElementById("subjudul").textContent = `Sumber: ${labelSumber} (terenkripsi)`;
-      tampilPesan("File terenkripsi terdeteksi. Masukkan kredensial untuk dekripsi di browser.", "info");
-      return;
-    }
-    terapkanData(obj, labelSumber);
-  };
-
-  const muatUrl = async (url, label) => {
-    try {
-      const resp = await fetch(url, { cache: "no-store" });
-      if (!resp.ok) throw new Error(`HTTP ${resp.status} saat memuat ${url}`);
-      const obj = await resp.json();
-      prosesObjek(obj, label);
-    } catch (err) {
-      document.getElementById("panel-ringkas").classList.add("hidden");
-      document.getElementById("panel-filter").classList.add("hidden");
-      bersihkan(document.getElementById("daftar"));
-      document.getElementById("subjudul").textContent = `Gagal memuat: ${url}`;
-      tampilPesan(
-        `Gagal membaca ${url}: ${err.message}. Untuk uji aman gunakan tombol "Mode Demo (?demo=1)" atau buka file JSON lokal.`,
-        "err"
-      );
-    }
-  };
-
-  document.getElementById("btn-dekripsi").addEventListener("click", async () => {
-    if (!envelopeTertahan) return;
-    const u = document.getElementById("inp-user").value;
-    const p = document.getElementById("inp-pass").value;
-    try {
-      const hasil = await dekripsiEnvelope(envelopeTertahan.obj, u, p);
-      terapkanData(hasil, envelopeTertahan.labelSumber + " (terdekripsi lokal)");
-    } catch (err) {
-      tampilPesan(
-        `Dekripsi gagal: ${err.message}. Periksa kredensial dan pastikan ENVELOPE_CONFIG cocok dengan helper update.py.`,
-        "err"
-      );
-    }
-  });
-
-  document.getElementById("btn-muat-nyata").addEventListener("click", () => {
-    muatUrl("evc_anomaly2.json", "evc_anomaly2.json");
-  });
-  document.getElementById("btn-muat-demo").addEventListener("click", () => {
-    muatUrl("evc_anomaly2.contoh.json", "evc_anomaly2.contoh.json (demo)");
-  });
-  document.getElementById("inp-cari").addEventListener("input", () => {
-    if (dataAktif) renderDaftar(dataAktif);
-  });
-  document.getElementById("chk-anomali-saja").addEventListener("change", () => {
-    if (dataAktif) renderDaftar(dataAktif);
-  });
-  document.getElementById("inp-file-json").addEventListener("change", async (ev) => {
-    const file = ev.target.files && ev.target.files[0];
-    if (!file) return;
-    try {
-      const obj = JSON.parse(await file.text());
-      prosesObjek(obj, `file lokal: ${file.name}`);
-    } catch (err) {
-      tampilPesan(`File JSON lokal tidak valid: ${err.message}`, "err");
-    }
-  });
-  document.getElementById("inp-file-data2").addEventListener("change", async (ev) => {
-    const file = ev.target.files && ev.target.files[0];
-    const box = document.getElementById("note-data2");
-    if (!file) {
-      box.classList.add("hidden");
-      return;
-    }
-    document.getElementById("isi-data2").textContent = await file.text();
-    box.classList.remove("hidden");
-  });
-
-  const params = new URLSearchParams(window.location.search);
-  if (params.get("demo") === "1") {
-    muatUrl("evc_anomaly2.contoh.json", "evc_anomaly2.contoh.json (demo)");
-  } else {
-    muatUrl("evc_anomaly2.json", "evc_anomaly2.json");
+  }catch(err){
+    $("login").classList.remove("hidden");
+    $("meta-status").textContent = "Tidak termuat";
+    setAlert("error","Gagal memuat " + DATA_URL + " (" + err.message + "). Gunakan mode demo atau buka file JSON lokal.");
   }
-})();
+}
+function applyData(data, msg){
+  DATA = data;
+  CUSTOMERS = (data.semua_pelanggan || data.anomali || []).map(normCustomer);
+  filter = {q:"", status:"SEMUA", kategori:"SEMUA", sort:"anomali", page:1};
+  $("inp-search").value = ""; $("sel-sort").value = "anomali";
+  document.querySelectorAll(".segmented button").forEach(b=>b.classList.toggle("active", b.dataset.status==="SEMUA"));
+  $("login").classList.add("hidden");
+  $("dashboard").classList.remove("hidden");
+  renderMeta(); renderKpis(); renderCategories(); renderDonut(); renderPills(); renderTable();
+  setAlert("ok", msg || "Data berhasil dibuka.");
+  setTimeout(()=>{ if (!$("dashboard").classList.contains("hidden")) setAlert("",""); }, 4500);
+}
+
+/* ---------- render ringkasan ---------- */
+function renderMeta(){
+  const upd = DATA.updated_at || "—";
+  $("meta-updated").textContent = upd;
+  $("meta-periode").textContent = (DATA.periode_from && DATA.periode_to)
+    ? DATA.periode_from + " → " + DATA.periode_to : "—";
+  $("footer-versi").textContent = DATA.versi ? "Versi skema: " + DATA.versi : "";
+  const status = $("meta-status"); status.textContent = "";
+  const dot = el("span","dot"); status.appendChild(dot);
+  let label = "Terbaru";
+  const t = Date.parse(String(upd).replace(" ","T"));
+  if (!Number.isNaN(t)){
+    const ageH = (Date.now() - t) / 36e5;
+    if (ageH > 6){ label = "Data lama"; dot.className = "dot old"; }
+    else if (ageH > 2){ label = "Perlu diperbarui"; dot.className = "dot stale"; }
+  }
+  status.appendChild(document.createTextNode(label));
+}
+function counts(){
+  const total = DATA.total_pelanggan ?? CUSTOMERS.length;
+  const anomali = DATA.total_anomali ?? CUSTOMERS.filter(c=>c.status==="ANOMALI").length;
+  return {total, anomali, normal: Math.max(0, total - anomali)};
+}
+function renderKpis(){
+  const {total, anomali, normal} = counts();
+  $("kpi-total").textContent = fmtNum(total);
+  $("kpi-normal").textContent = fmtNum(normal);
+  $("kpi-anomali").textContent = fmtNum(anomali);
+  const pct = total ? (anomali/total*100) : 0;
+  $("kpi-normal-s").textContent = fmtNum(total ? normal/total*100 : 0,1) + "% dari total pelanggan";
+  $("kpi-anomali-s").textContent = fmtNum(pct,1) + "% dari total pelanggan";
+  const cats = Object.entries(DATA.summary_kategori || {}).sort((a,b)=>b[1]-a[1]);
+  if (cats.length){
+    $("kpi-top").textContent = (KATEGORI[cats[0][0]]||{}).label || cats[0][0];
+    $("kpi-top-s").textContent = fmtNum(cats[0][1]) + " pelanggan terdampak";
+  } else { $("kpi-top").textContent = "—"; $("kpi-top-s").textContent = "tidak ada temuan"; }
+}
+function renderCategories(){
+  const box = $("cat-bars"); box.textContent = "";
+  const cats = Object.entries(DATA.summary_kategori || {}).sort((a,b)=>b[1]-a[1]);
+  if (!cats.length){ box.appendChild(el("p",null,"Tidak ada anomali pada periode ini.")); }
+  const max = cats.length ? cats[0][1] : 1;
+  for (const [key,count] of cats){
+    const meta = KATEGORI[key] || {label:key, desc:""};
+    const row = el("button","cat-row" + (filter.kategori===key ? " active" : ""));
+    row.type = "button"; row.setAttribute("aria-pressed", filter.kategori===key ? "true" : "false");
+    const name = el("span","cat-name",meta.label);
+    if (meta.desc) name.appendChild(el("small",null,meta.desc));
+    const bar = el("span","bar"); const fill = el("i", meta.hot ? "hot" : "");
+    fill.style.width = Math.max(3, count/max*100) + "%"; bar.appendChild(fill);
+    row.append(name, bar, el("span","cat-count",fmtNum(count)));
+    row.addEventListener("click",()=>{
+      filter.kategori = filter.kategori===key ? "SEMUA" : key; filter.page = 1;
+      renderCategories(); renderPills(); renderTable();
+    });
+    box.appendChild(row);
+  }
+  const legacy = $("legacy-tags"); legacy.textContent = "";
+  const sc = DATA.summary_counts || {};
+  if (Object.keys(sc).length){
+    legacy.appendChild(el("b",null,"Tag analisa (8): "));
+    legacy.appendChild(document.createTextNode(
+      Object.entries(sc).map(([k,v])=>(TAG_LAMA[k]||k) + " " + fmtNum(v)).join(" · ")));
+  }
+}
+function renderDonut(){
+  const {total, anomali, normal} = counts();
+  const R = 52, C = 2*Math.PI*R, frac = total ? anomali/total : 0;
+  const svgNS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(svgNS,"svg");
+  svg.setAttribute("viewBox","0 0 132 132"); svg.setAttribute("width","132"); svg.setAttribute("height","132");
+  function circle(color, dash, offset){
+    const c = document.createElementNS(svgNS,"circle");
+    c.setAttribute("cx","66"); c.setAttribute("cy","66"); c.setAttribute("r",String(R));
+    c.setAttribute("fill","none"); c.setAttribute("stroke",color); c.setAttribute("stroke-width","17");
+    c.setAttribute("stroke-dasharray", dash + " " + C);
+    c.setAttribute("stroke-dashoffset", String(offset));
+    c.setAttribute("transform","rotate(-90 66 66)");
+    return c;
+  }
+  svg.appendChild(circle("#12b76a", C, 0));
+  if (frac > 0) svg.appendChild(circle("#f04438", Math.max(2, C*frac), 0));
+  const t1 = document.createElementNS(svgNS,"text");
+  t1.setAttribute("x","66"); t1.setAttribute("y","64"); t1.setAttribute("text-anchor","middle");
+  t1.setAttribute("font-size","24"); t1.setAttribute("font-weight","800"); t1.setAttribute("fill","#17202b");
+  t1.textContent = fmtNum(total ? anomali/total*100 : 0,1) + "%";
+  const t2 = document.createElementNS(svgNS,"text");
+  t2.setAttribute("x","66"); t2.setAttribute("y","84"); t2.setAttribute("text-anchor","middle");
+  t2.setAttribute("font-size","11"); t2.setAttribute("fill","#667085"); t2.textContent = "anomali";
+  svg.append(t1,t2);
+  const box = $("donut"); box.textContent = ""; box.appendChild(svg);
+  const legend = $("donut-legend"); legend.textContent = "";
+  for (const [color,label,n] of [["#12b76a","Normal",normal],["#f04438","Anomali",anomali]]){
+    const li = el("li"); const sw = el("span","sw"); sw.style.background = color;
+    li.append(sw, el("span",null,label), el("span","n",fmtNum(n)));
+    legend.appendChild(li);
+  }
+  const sev = {tinggi:0,sedang:0,ringan:0};
+  CUSTOMERS.forEach(c=>{ const s = severity(c); if (s) sev[s]++; });
+  const note = $("severity-note"); note.textContent = "";
+  note.appendChild(el("b",null,"Tingkat temuan: "));
+  note.appendChild(document.createTextNode(
+    "tinggi (≥3 kategori) " + sev.tinggi + " · sedang (2) " + sev.sedang + " · ringan (1) " + sev.ringan + " pelanggan."));
+}
+
+/* ---------- filter & tabel ---------- */
+function renderPills(){
+  const box = $("cat-pills"); box.textContent = "";
+  const cats = Object.entries(DATA.summary_kategori || {}).sort((a,b)=>b[1]-a[1]);
+  const mk = (key,label,count)=>{
+    const b = el("button","pill" + (filter.kategori===key ? " active" : ""),label);
+    b.type = "button";
+    if (count !== undefined) b.appendChild(el("span","c",fmtNum(count)));
+    b.addEventListener("click",()=>{ filter.kategori = key; filter.page = 1; renderCategories(); renderPills(); renderTable(); });
+    return b;
+  };
+  box.appendChild(mk("SEMUA","Semua kategori"));
+  for (const [key,count] of cats) box.appendChild(mk(key,(KATEGORI[key]||{}).label || key,count));
+}
+function filtered(){
+  const q = filter.q.trim().toLowerCase();
+  let rows = CUSTOMERS.filter(c=>{
+    if (filter.status !== "SEMUA" && c.status !== filter.status) return false;
+    if (filter.kategori !== "SEMUA" && !c.kategori.includes(filter.kategori)) return false;
+    if (q && !(c.nama + " " + c.kode + " " + c.tipe).toLowerCase().includes(q)) return false;
+    return true;
+  });
+  const sevRank = c => ({tinggi:0,sedang:1,ringan:2}[severity(c)] ?? 3);
+  rows.sort((a,b)=>{
+    if (filter.sort === "nama") return a.nama.localeCompare(b.nama,"id");
+    if (filter.sort === "baterai") return (a.batPct ?? 999) - (b.batPct ?? 999);
+    if (filter.sort === "tekanan") return (a.minP ?? 999) - (b.minP ?? 999);
+    return sevRank(a)-sevRank(b) || b.kategori.length-a.kategori.length || a.nama.localeCompare(b.nama,"id");
+  });
+  return rows;
+}
+function renderTable(){
+  const rows = filtered();
+  const pages = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
+  filter.page = Math.min(filter.page, pages);
+  const start = (filter.page-1)*PAGE_SIZE;
+  const pageRows = rows.slice(start, start+PAGE_SIZE);
+  const tbody = $("tbody"); tbody.textContent = "";
+  for (const c of pageRows){
+    const tr = el("tr", c.status==="ANOMALI" ? "anomali" : "");
+    tr.tabIndex = 0; tr.setAttribute("role","button");
+    tr.setAttribute("aria-label","Lihat detail " + c.nama);
+    const tdName = el("td");
+    tdName.appendChild(el("div","cust-name",c.nama));
+    tdName.appendChild(el("div","cust-sub",[c.kode, c.tipe].filter(Boolean).join(" · ") || "—"));
+    const tdStatus = el("td");
+    tdStatus.appendChild(el("span","badge " + (c.status==="ANOMALI" ? "anomali" : "normal"),c.status));
+    const sev = severity(c);
+    if (sev){ tdStatus.appendChild(document.createTextNode(" "));
+      tdStatus.appendChild(el("span","badge sev-"+sev,sev.toUpperCase())); }
+    const tdCat = el("td"); const chips = el("div","chips");
+    if (c.kategori.length) c.kategori.forEach(k=>chips.appendChild(el("span","chip",(KATEGORI[k]||{}).label || k)));
+    else chips.appendChild(el("span","chip","—"));
+    tdCat.appendChild(chips);
+    const tdSum = el("td","summary-cell",c.ringkasan);
+    const tdBat = el("td","num");
+    if (c.batPct === null || c.batPct === undefined) tdBat.textContent = "—";
+    else {
+      const b = el("span", c.batPct < 20 ? "bat-low" : "", fmtNum(c.batPct,1) + "%");
+      tdBat.appendChild(b);
+      if (c.batVolt) tdBat.appendChild(el("small",null,fmtNum(c.batVolt,2) + " V"));
+    }
+    const tdP = el("td","num");
+    tdP.appendChild(document.createTextNode(fmtNum(c.minP,2) + " – " + fmtNum(c.maxP,2)));
+    tdP.appendChild(el("small",null,"P in use " + fmtNum(c.pInUse,2)));
+    const tdData = el("td","num");
+    tdData.appendChild(document.createTextNode(c.statusData));
+    tdData.appendChild(el("small",null,"CF: " + c.statusCf));
+    tr.append(tdName, tdStatus, tdCat, tdSum, tdBat, tdP, tdData);
+    tr.addEventListener("click",()=>openDetail(c));
+    tr.addEventListener("keydown",e=>{ if (e.key==="Enter" || e.key===" "){ e.preventDefault(); openDetail(c); } });
+    tbody.appendChild(tr);
+  }
+  $("empty").classList.toggle("hidden", rows.length > 0);
+  $("count-note").textContent = fmtNum(rows.length) + " pelanggan ditampilkan" +
+    (filter.kategori!=="SEMUA" ? " · kategori " + ((KATEGORI[filter.kategori]||{}).label || filter.kategori) : "");
+  $("pager-info").textContent = rows.length
+    ? "Menampilkan " + (start+1) + "–" + Math.min(start+PAGE_SIZE, rows.length) + " dari " + fmtNum(rows.length)
+    : "";
+  $("page-num").textContent = "Hal. " + filter.page + " / " + pages;
+  $("btn-prev").disabled = filter.page <= 1;
+  $("btn-next").disabled = filter.page >= pages;
+}
+
+/* ---------- detail pelanggan ---------- */
+function kvItem(k, v, cls){
+  const d = el("div","item"); d.append(el("div","k",k), el("div","v " + (cls||""), v)); return d;
+}
+function badIf(cond){ return cond ? "bad" : "good"; }
+function openDetail(c){
+  closeDetail();
+  const root = $("drawer-root");
+  const overlay = el("div","overlay"); overlay.addEventListener("click",closeDetail);
+  const drawer = el("aside","drawer"); drawer.setAttribute("role","dialog");
+  drawer.setAttribute("aria-label","Detail " + c.nama);
+  const head = el("div","drawer-head");
+  head.appendChild(el("h3",null,c.nama));
+  head.appendChild(el("div","sub",[c.kode, c.tipe, c.status].filter(Boolean).join(" · ")));
+  const close = el("button","close-x","✕"); close.type = "button";
+  close.setAttribute("aria-label","Tutup detail"); close.addEventListener("click",closeDetail);
+  head.appendChild(close);
+  const body = el("div","drawer-body");
+
+  const secFind = el("section","detail-sec");
+  secFind.appendChild(el("h4",null,"Temuan analisa"));
+  if (c.status === "ANOMALI"){
+    if (c.kategori.length){
+      for (const k of c.kategori){
+        const f = el("div","finding");
+        f.appendChild(el("b",null,(KATEGORI[k]||{}).label || k));
+        const subs = (c.sub[k] || []).join(", ");
+        f.appendChild(el("p",null,((KATEGORI[k]||{}).desc || "") + (subs ? " — sub-sebab: " + subs : "")));
+        secFind.appendChild(f);
+      }
+    } else {
+      const f = el("div","finding"); f.appendChild(el("b",null,"Anomali"));
+      f.appendChild(el("p",null,c.ringkasan)); secFind.appendChild(f);
+    }
+    const p = el("p",null,"Ringkasan bot: " + c.ringkasan);
+    p.style.color = "var(--muted)"; p.style.fontSize = "13.5px"; secFind.appendChild(p);
+  } else {
+    secFind.appendChild(el("div","ok-box","✓ Normal — tidak ada temuan pada periode analisa ini."));
+  }
+  body.appendChild(secFind);
+
+  const secStatus = el("section","detail-sec");
+  secStatus.appendChild(el("h4",null,"Status pemeriksaan"));
+  const kv1 = el("div","kv");
+  kv1.append(
+    kvItem("Kelengkapan data", c.statusData, badIf(c.statusData!=="Lengkap")),
+    kvItem("Correction factor", c.statusCf, badIf(c.statusCf!=="Aman")),
+    kvItem("Resetting EVC", c.statusReset, badIf(c.statusReset!=="Ok")),
+    kvItem("Cross / ganti EVC", c.statusCross, badIf(c.statusCross!=="Aman")),
+    kvItem("Parameter gas", c.gas, badIf(c.gas!=="OK")),
+    kvItem("Alarm alat", c.alarm, badIf(c.alarm!=="OK"))
+  );
+  secStatus.appendChild(kv1); body.appendChild(secStatus);
+
+  const secMeas = el("section","detail-sec");
+  secMeas.appendChild(el("h4",null,"Pengukuran & konfigurasi"));
+  const kv2 = el("div","kv");
+  kv2.append(
+    kvItem("Tekanan minimum", fmtNum(c.minP,3) + " bar"),
+    kvItem("Tekanan maksimum", fmtNum(c.maxP,3) + " bar"),
+    kvItem("P in use (batas IMB)", fmtNum(c.pInUse,3) + " bar" + (c.modeP ? " · " + c.modeP : "")),
+    kvItem("Rekomendasi P in use", c.rekomP, badIf(c.rekomP!=="OK")),
+    kvItem("IMB terdeteksi", fmtNum(c.imb) + " jam", badIf(Number(c.imb)>0)),
+    kvItem("Baterai EVC",
+      (c.batPct==null ? "—" : fmtNum(c.batPct,1) + "%") + (c.batVolt ? " · " + fmtNum(c.batVolt,2) + " V" : ""),
+      badIf(c.batPct!=null && c.batPct<20))
+  );
+  secMeas.appendChild(kv2);
+  if (c.imbDetail && c.imbDetail.length){
+    const p = el("p",null,"Jam IMB terdeteksi: " + c.imbDetail.join(", "));
+    p.style.color = "var(--muted)"; p.style.fontSize = "13.5px"; secMeas.appendChild(p);
+  }
+  if (c.tags.length){
+    const p = el("p",null,"Tag analisa: " + c.tags.join(", "));
+    p.style.color = "var(--muted)"; p.style.fontSize = "13.5px"; secMeas.appendChild(p);
+  }
+  body.appendChild(secMeas);
+
+  if (c.timeline && c.timeline.length){
+    const secTl = el("section","detail-sec");
+    secTl.appendChild(el("h4",null,"Timeline hourly (" + c.timeline.length + " slot)"));
+    const tl = el("div","timeline");
+    const maxVol = Math.max(0.001, ...c.timeline.map(s=>Number(s.vol_diff)||0));
+    for (const s of c.timeline){
+      const slot = el("div","tl-slot" + (s.state==="LUBANG" ? " lubang" : s.state==="BELUM_LENGKAP" ? " belum"
+        : s.state==="CF_NOL" ? " cf" : s.state==="RESET_EVC" ? " reset" : ""));
+      slot.style.height = Math.max(12, (Number(s.vol_diff)||0)/maxVol*100) + "%";
+      slot.title = s.ts + " · " + s.state + " · vol " + s.vol_diff + " · CF " + s.cf + " · P " + s.p + " bar";
+      tl.appendChild(slot);
+    }
+    secTl.appendChild(tl);
+    const leg = el("div","tl-legend");
+    for (const [color,label] of [["#32d583","OK"],["#d92d20","Lubang/reset"],["#fdb022","Belum lengkap"],["#6941c6","CF nol"]]){
+      const span = el("span"); const sw = el("span","sw"); sw.style.background = color;
+      span.append(sw, document.createTextNode(label)); leg.appendChild(span);
+    }
+    secTl.appendChild(leg);
+    const bad = c.timeline.filter(s=>s.state!=="OK");
+    if (bad.length){
+      const tbl = el("table","mini-table");
+      const thead = el("thead"); const hr = el("tr");
+      ["Waktu","Status","Vol (m³)","CF","P (bar)"].forEach(h=>hr.appendChild(el("th",null,h)));
+      thead.appendChild(hr); tbl.appendChild(thead);
+      const tb = el("tbody");
+      bad.slice(0,30).forEach(s=>{
+        const tr = el("tr");
+        tr.append(el("td",null,s.ts), el("td",null,s.state), el("td",null,fmtNum(s.vol_diff,3)),
+                  el("td",null,fmtNum(s.cf,4)), el("td",null,fmtNum(s.p,3)));
+        tb.appendChild(tr);
+      });
+      tbl.appendChild(tb);
+      const cap = el("p",null,"Slot bermasalah: " + bad.length + (bad.length>30 ? " (ditampilkan 30 pertama)" : ""));
+      cap.style.color = "var(--muted)"; cap.style.fontSize = "13px";
+      secTl.append(cap, tbl);
+    }
+    body.appendChild(secTl);
+  }
+
+  drawer.append(head, body);
+  root.append(overlay, drawer);
+  close.focus();
+}
+function closeDetail(){ $("drawer-root").textContent = ""; }
+document.addEventListener("keydown",e=>{ if (e.key === "Escape") closeDetail(); });
+
+/* ---------- export CSV ---------- */
+function exportCsv(){
+  const rows = filtered();
+  const head = ["Nama Pelanggan","Kode","Tipe EVC","Status","Kategori","Ringkasan","Status Data","Status CF",
+    "Resetting","Cross EVC","Parameter Gas","Alarm","Baterai %","Baterai V","P in use","P min","P maks","IMB (jam)"];
+  const esc = v => '"' + String(v ?? "").replaceAll('"','""') + '"';
+  const lines = [head.map(esc).join(";")];
+  for (const c of rows){
+    lines.push([c.nama,c.kode,c.tipe,c.status,c.kategori.join(", "),c.ringkasan,c.statusData,c.statusCf,
+      c.statusReset,c.statusCross,c.gas,c.alarm,c.batPct ?? "",c.batVolt ?? "",c.pInUse ?? "",
+      c.minP ?? "",c.maxP ?? "",c.imb ?? ""].map(esc).join(";"));
+  }
+  const blob = new Blob(["\ufeff" + lines.join("\r\n")], {type:"text/csv;charset=utf-8"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "monitoring-evc-" + new Date().toISOString().slice(0,10) + ".csv";
+  a.click(); URL.revokeObjectURL(a.href);
+}
+
+/* ---------- events ---------- */
+$("login-form").addEventListener("submit", async e=>{
+  e.preventDefault();
+  const btn = $("btn-decrypt"); btn.disabled = true; btn.textContent = "Membuka…";
+  try{
+    if (!envelope) throw new Error("envelope tidak tersedia");
+    const data = await decryptEnvelope(envelope, $("inp-user").value.trim(), $("inp-pass").value);
+    $("inp-pass").value = "";
+    applyData(data, "Dashboard berhasil dibuka. Selamat bekerja.");
+  }catch(err){
+    setAlert("error","Dekripsi gagal — periksa username & password dashboard.");
+  }finally{ btn.disabled = false; btn.textContent = "Buka dashboard"; }
+});
+$("btn-demo").addEventListener("click",()=>applyData(structuredClone(DEMO),"Mode demo — data contoh tersamar (Pelanggan A/B/C)."));
+$("btn-file").addEventListener("click",()=>$("inp-file").click());
+$("inp-file").addEventListener("change", async e=>{
+  const f = e.target.files[0]; if (!f) return;
+  try{
+    const obj = JSON.parse(await f.text());
+    if (isEnvelope(obj)){ envelope = obj; setAlert("info","File terenkripsi dimuat. Masukkan kredensial untuk membuka."); }
+    else applyData(obj, "File lokal berhasil dimuat: " + f.name);
+  }catch(err){ setAlert("error","File tidak valid: " + err.message); }
+  e.target.value = "";
+});
+$("inp-search").addEventListener("input",e=>{ filter.q = e.target.value; filter.page = 1; renderTable(); });
+document.querySelectorAll(".segmented button").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll(".segmented button").forEach(x=>x.classList.toggle("active", x===b));
+  filter.status = b.dataset.status; filter.page = 1; renderTable();
+}));
+$("sel-sort").addEventListener("change",e=>{ filter.sort = e.target.value; filter.page = 1; renderTable(); });
+$("btn-prev").addEventListener("click",()=>{ filter.page--; renderTable(); });
+$("btn-next").addEventListener("click",()=>{ filter.page++; renderTable(); });
+$("btn-csv").addEventListener("click",exportCsv);
+$("btn-reload").addEventListener("click",loadRemote);
+
+if (new URLSearchParams(location.search).get("demo") === "1"){
+  applyData(structuredClone(DEMO),"Mode demo — data contoh tersamar (Pelanggan A/B/C).");
+} else {
+  loadRemote();
+}
 </script>
 </body>
 </html>
