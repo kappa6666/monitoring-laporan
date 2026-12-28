@@ -221,6 +221,13 @@ tbody tr:hover .chev{color:var(--blue)}
 .check-row .k{color:#475467}
 .check-row .v{font-weight:700;text-align:right}
 .check-row .v.bad{color:var(--red)}.check-row .v.good{color:var(--green)}
+.flow-compare{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch}
+.flow-box{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+.flow-box .k{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.flow-box .v{font-size:24px;font-weight:800;margin-top:4px;font-variant-numeric:tabular-nums}
+.flow-box .u{font-size:12px;color:var(--muted)}
+.flow-arrow{align-self:center;font-size:22px;color:var(--muted)}
+.flow-note{color:var(--muted);font-size:13px;margin:10px 0 0;line-height:1.55}
 @media(max-width:640px){tbody td,thead th{padding-left:14px;padding-right:14px}.keynums{grid-template-columns:1fr 1fr 1fr}}
 </style>
 </head>
@@ -373,7 +380,7 @@ const KATEGORI = {
   ALARM_ALAT:{label:"Alarm alat",desc:"alarm aktif pada EVC",hot:true},
   BATERAI:{label:"Baterai",desc:"baterai / voltase rendah"},
   CF:{label:"Correction factor",desc:"CF nol / tidak lengkap"},
-  KEJADIAN_ALAT:{label:"Kejadian alat",desc:"resetting / ganti EVC"},
+  KEJADIAN_ALAT:{label:"Kejadian alat",desc:"resetting / ganti meter / EVC / G-Size"},
   GAS_PARAM:{label:"Parameter gas",desc:"konfigurasi menyimpang standar"},
   BOUNCING:{label:"Bouncing",desc:"flow melonjak tidak wajar"},
   SUHU:{label:"Suhu",desc:"suhu di luar batas"},
@@ -385,8 +392,8 @@ const TAG_LAMA = {IMB:"IMB",DATA_LUBANG:"Data lubang",BELUM_LENGKAP:"Belum lengk
   RESET_EVC:"Resetting",CROSS_EVC:"Cross EVC",GAS_PARAM:"Param gas",ALARM_EVC:"Alarm EVC"};
 
 const DEMO = {
-  updated_at:"(mode demo)", total_pelanggan:3, total_anomali:2, mode_dev:true, versi:"demo",
-  summary_counts:{IMB:0,DATA_LUBANG:1,BELUM_LENGKAP:0,CF_NOL:1,RESET_EVC:0,CROSS_EVC:0,GAS_PARAM:0,ALARM_EVC:1},
+  updated_at:"(mode demo)", total_pelanggan:3, total_anomali:3, mode_dev:true, versi:"demo",
+  summary_counts:{IMB:0,DATA_LUBANG:1,BELUM_LENGKAP:0,CF_NOL:1,RESET_EVC:1,CROSS_EVC:1,GAS_PARAM:0,ALARM_EVC:1},
   summary_kategori:{KELENGKAPAN:1,CF:1,ALARM_ALAT:1,BOUNCING:1,SWITCH:1},
   semua_pelanggan:[
     {nama_pelanggan:"Pelanggan A",kode_pelanggan:"—",tipe_evc:"miniElcor",status_keseluruhan:"ANOMALI",
@@ -401,9 +408,15 @@ const DEMO = {
      status_cf:"Aman",status_reset:"Ok",status_cross:"Aman",gas_config_status:"OK",
      alarm_status:"Overflow (Limit Q Max); EVC Alarm Active",baterai_pct:18,baterai_volt:3.31,
      p_in_use:4.0,min_p_biasa:4.52,max_p:5.1,imb_real:0,rekomendasi_p:"OK",timeline:[]},
-    {nama_pelanggan:"Pelanggan C",kode_pelanggan:"—",tipe_evc:"miniElcor",status_keseluruhan:"NORMAL",
-     kategori_kanonis:[],sub_sebab:{},tags:[],ringkasan_anomali:"Normal",status_data:"Lengkap",status_cf:"Aman",
-     status_reset:"Ok",status_cross:"Aman",gas_config_status:"OK",alarm_status:"OK",baterai_pct:94,
+    {nama_pelanggan:"Pelanggan C",kode_pelanggan:"—",tipe_evc:"miniElcor",status_keseluruhan:"ANOMALI",
+     kategori_kanonis:["KEJADIAN_ALAT"],sub_sebab:{KEJADIAN_ALAT:["RESET_EVC","CROSS_EVC"]},
+     tags:["RESET_EVC","CROSS_EVC"],
+     ringkasan_anomali:"Reseting | Cross/Ganti Meter | Flow Max Sblm: 120.00 m3/h | Ssdh: 85.00 m3/h (@ contoh 12:00)",
+     status_data:"Lengkap",status_cf:"Aman",
+     status_reset:"Reseting",status_cross:"Cross",gas_config_status:"OK",alarm_status:"OK",baterai_pct:94,
+     info_flow_ganti:"Flow Max Sblm: 120.00 m3/h | Ssdh: 85.00 m3/h (@ contoh 12:00)",
+     flow_max_sebelum:120,flow_max_sesudah:85,waktu_kejadian_meter:"contoh 12:00",
+     kejadian_meter:[{ts:"contoh 12:00",detail:"Resetting, SN Meter berubah"}],
      baterai_volt:3.68,p_in_use:1.5,min_p_biasa:1.92,max_p:2.2,imb_real:0,rekomendasi_p:"OK",timeline:[]}
   ]
 };
@@ -438,6 +451,9 @@ function normCustomer(c){
     ringkasan: c.ringkasan_anomali || (c.tags||[]).join(", ") || "Normal",
     statusData: c.status_data || "—", statusCf: c.status_cf || "—",
     statusReset: c.status_reset || "—", statusCross: c.status_cross || "—",
+    infoFlow: (c.info_flow_ganti && c.info_flow_ganti !== "-") ? c.info_flow_ganti : "",
+    flowSebelum: c.flow_max_sebelum, flowSesudah: c.flow_max_sesudah,
+    waktuKejadian: c.waktu_kejadian_meter || "", kejadianMeter: c.kejadian_meter || [],
     gas: c.gas_config_status || "—", alarm: c.alarm_status || "—",
     batPct: c.baterai_pct, batVolt: c.baterai_volt,
     pInUse: c.p_in_use, modeP: c.mode_deteksi_p || "", minP: c.min_p_biasa, minPMin: c.min_p_min,
@@ -665,7 +681,8 @@ function renderTable(){
       tdFind.appendChild(el("div","finding-main", cats[0] || "Perlu diperiksa"));
       const rest = [];
       if (cats.length>1) rest.push("+" + (cats.length-1) + " temuan lain: " + cats.slice(1).join(", "));
-      if (c.ringkasan && c.ringkasan!=="Normal") rest.push(c.ringkasan);
+      if (c.infoFlow) rest.push("Max Flow sebelum " + fmtNum(c.flowSebelum,2) + " → sesudah " + fmtNum(c.flowSesudah,2) + " m³/h");
+      else if (c.ringkasan && c.ringkasan!=="Normal") rest.push(c.ringkasan);
       if (rest.length) tdFind.appendChild(el("div","finding-sub", rest.join(" · ")));
     } else {
       tdFind.appendChild(el("div","finding-sub","Tidak ada temuan periode ini"));
@@ -738,6 +755,25 @@ function openDetail(c){
   );
   body.appendChild(keynums);
 
+  if (c.infoFlow || c.flowSebelum != null || c.flowSesudah != null){
+    const secFlow = el("section","detail-sec");
+    secFlow.appendChild(el("h4",null,"Max Flow sebelum / sesudah pengerjaan"));
+    const cmp = el("div","flow-compare");
+    const fbox = (k,v)=>{
+      const d = el("div","flow-box");
+      d.append(el("div","k",k), el("div","v",fmtNum(v,2)), el("div","u","m³/h"));
+      return d;
+    };
+    cmp.append(fbox("Sebelum", c.flowSebelum), el("div","flow-arrow","→"), fbox("Sesudah", c.flowSesudah));
+    secFlow.appendChild(cmp);
+    const notes = [];
+    if (c.waktuKejadian) notes.push("Kejadian terdeteksi @ " + c.waktuKejadian + ".");
+    for (const k of c.kejadianMeter) notes.push(k.ts + ": " + k.detail + ".");
+    notes.push("Nilai tertinggi Max Flow hourly sebelum titik kejadian pertama dibandingkan dengan sesudah titik kejadian terakhir (resetting / ganti meter / EVC / G-Size).");
+    secFlow.appendChild(el("p","flow-note",notes.join(" ")));
+    body.appendChild(secFlow);
+  }
+
   const secStatus = el("section","detail-sec");
   secStatus.appendChild(el("h4",null,"Hasil pemeriksaan"));
   const list = el("div","checklist");
@@ -751,7 +787,7 @@ function openDetail(c){
     row("Correction factor", c.statusCf, c.statusCf==="Aman"),
     row("Alarm alat", c.alarm, c.alarm==="OK"),
     row("Resetting EVC", c.statusReset, c.statusReset==="Ok"),
-    row("Cross / ganti EVC", c.statusCross, c.statusCross==="Aman"),
+    row("Cross / ganti meter-EVC", c.statusCross, c.statusCross==="Aman"),
     row("Parameter gas", c.gas, c.gas==="OK"),
     row("Rekomendasi P in use", c.rekomP, c.rekomP==="OK")
   );
@@ -813,12 +849,14 @@ document.addEventListener("keydown",e=>{ if (e.key === "Escape") closeDetail(); 
 function exportCsv(){
   const rows = filtered();
   const head = ["Nama Pelanggan","Kode","Tipe EVC","Status","Kategori","Ringkasan","Status Data","Status CF",
-    "Resetting","Cross EVC","Parameter Gas","Alarm","Baterai %","Baterai V","P in use","P min","P maks","IMB (jam)"];
+    "Resetting","Cross EVC","Max Flow Sebelum (m3/h)","Max Flow Sesudah (m3/h)","Waktu Kejadian Meter",
+    "Parameter Gas","Alarm","Baterai %","Baterai V","P in use","P min","P maks","IMB (jam)"];
   const esc = v => '"' + String(v ?? "").replaceAll('"','""') + '"';
   const lines = [head.map(esc).join(";")];
   for (const c of rows){
     lines.push([c.nama,c.kode,c.tipe,c.status,c.kategori.join(", "),c.ringkasan,c.statusData,c.statusCf,
-      c.statusReset,c.statusCross,c.gas,c.alarm,c.batPct ?? "",c.batVolt ?? "",c.pInUse ?? "",
+      c.statusReset,c.statusCross,c.flowSebelum ?? "",c.flowSesudah ?? "",c.waktuKejadian,
+      c.gas,c.alarm,c.batPct ?? "",c.batVolt ?? "",c.pInUse ?? "",
       c.minP ?? "",c.maxP ?? "",c.imb ?? ""].map(esc).join(";"));
   }
   const blob = new Blob(["\ufeff" + lines.join("\r\n")], {type:"text/csv;charset=utf-8"});
